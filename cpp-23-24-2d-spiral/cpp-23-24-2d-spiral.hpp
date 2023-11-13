@@ -1,3 +1,29 @@
 int** MakeSpiral(int n) {
-
+  int cur_element_number = 0;
+  int** spiral_matrix = new int*[n];
+  for (int i = 0; i < n; ++i) {
+    spiral_matrix[i] = new int[n];
+  }
+  int right_boundary = n - 1;
+  int left_boundary = 0;
+  while (cur_element_number < n * n) {
+    for (int i = left_boundary; i <= right_boundary; ++i) {
+      spiral_matrix[left_boundary][i] = ++cur_element_number;
+    }
+    if (cur_element_number >= n * n) {
+      break;
+    }
+    for (int i = left_boundary + 1; i <= right_boundary; ++i) {
+      spiral_matrix[i][right_boundary] = ++cur_element_number;
+    }
+    for (int i = right_boundary - 1; i >= left_boundary; --i) {
+      spiral_matrix[right_boundary][i] = ++cur_element_number;
+    }
+    for (int i = right_boundary - 1; i > left_boundary; --i) {
+      spiral_matrix[i][left_boundary] = ++cur_element_number;
+    }
+    ++left_boundary;
+    --right_boundary;
+  }
+  return spiral_matrix;
 }
