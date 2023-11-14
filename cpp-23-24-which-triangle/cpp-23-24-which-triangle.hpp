@@ -10,7 +10,7 @@
  * Верните 4 если и только если треугольник тупоугольный
  */
 
-int WhichTriangle(int a, int b, int c) {
+int WhichTriangle(double a, double b, double c) {
   if (c > a) {
     std::swap(a, c);
   }
