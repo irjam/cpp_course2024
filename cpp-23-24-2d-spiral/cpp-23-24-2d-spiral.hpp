@@ -1,6 +1,6 @@
 int** MakeSpiral(int n) {
   unsigned int cur_element_number = 0;
-  int** spiral_matrix = new int*[n];
+  int** spiral_matrix = new int* [n];
   for (int i = 0; i < n; ++i) {
     spiral_matrix[i] = new int[n];
   }
