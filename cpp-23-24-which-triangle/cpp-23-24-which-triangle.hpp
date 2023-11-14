@@ -21,7 +21,7 @@ int WhichTriangle(int a, int b, int c) {
   const int64_t bsq = b * b;
   const int64_t csq = c * c;
    if (a > b + c) {
-    retun 0;
+    return 0;
   }
   if (a == b + c) {
     return 1;
