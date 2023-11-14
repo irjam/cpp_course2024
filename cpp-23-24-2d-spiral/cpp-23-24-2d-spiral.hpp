@@ -17,11 +17,11 @@ int** MakeSpiral(int n) {
     for (unsigned int i = left_boundary + 1; i <= right_boundary; ++i) {
       spiral_matrix[i][right_boundary] = ++cur_element_number;
     }
-    for (unsigned int i = right_boundary - 1; i >= left_boundary; --i) {
-      spiral_matrix[right_boundary][i] = ++cur_element_number;
+    for (unsigned int i = right_boundary; i >= left_boundary + 1; --i) {
+      spiral_matrix[right_boundary][i - 1] = ++cur_element_number;
     }
-    for (unsigned int i = right_boundary - 1; i > left_boundary; --i) {
-      spiral_matrix[i][left_boundary] = ++cur_element_number;
+    for (unsigned int i = right_boundary; i > left_boundary + 1; --i) {
+      spiral_matrix[i - 1][left_boundary] = ++cur_element_number;
     }
     ++left_boundary;
     --right_boundary;
