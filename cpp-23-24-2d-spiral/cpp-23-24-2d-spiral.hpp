@@ -1,10 +1,10 @@
-int** MakeSpiral(int n) {
+unsigned int** MakeSpiral(unsigned int n) {
   unsigned int cur_element_number = 0;
   const unsigned int bounder = n * n;
   const unsigned int unsigned_n = n;
-  int** spiral_matrix = new int*[n];
+  unsigned int** spiral_matrix = new unsigned int*[n];
   for (unsigned int i = 0; i < unsigned_n; ++i) {
-    spiral_matrix[i] = new int[n];
+    spiral_matrix[i] = new unsigned int[n];
   }
   unsigned int right_boundary = n - 1;
   unsigned int left_boundary = 0;
