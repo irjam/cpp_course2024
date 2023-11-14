@@ -1,7 +1,8 @@
 int** MakeSpiral(int n) {
   int cur_element_number = 0;
   int** spiral_matrix = new int*[n];
-  for (unsigned int i = 0; i < n; ++i) {
+  unsigned int unsigned_n = n;
+  for (unsigned int i = 0; i < unsigned_n; ++i) {
     spiral_matrix[i] = new int[n];
   }
   unsigned int right_boundary = n - 1;
