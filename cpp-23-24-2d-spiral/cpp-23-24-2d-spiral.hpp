@@ -1,10 +1,11 @@
 int** MakeSpiral(int n) {
   int cur_element_number = 0;
+  unsigned int unsigned_n = n;
   int** spiral_matrix = new int*[n];
-  for (int i = 0; i < n; ++i) {
+  for (unsigned int i = 0; i < unsigned_n; ++i) {
     spiral_matrix[i] = new int[n];
   }
-  unsigned int right_boundary = n - 1;
+  unsigned int right_boundary = unsigned_n - 1;
   unsigned int left_boundary = 0;
   while (cur_element_number < n * n) {
     for (unsigned int i = left_boundary; i <= right_boundary; ++i) {
