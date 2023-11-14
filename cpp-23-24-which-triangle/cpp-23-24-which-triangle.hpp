@@ -10,31 +10,29 @@
  * Верните 4 если и только если треугольник тупоугольный
  */
 
-int WhichTriangle(double a, double b, double c) {
-  int res;
+int WhichTriangle(int a, int b, int c) {
   if (c > a) {
     std::swap(a, c);
   }
   if (b > a) {
     std::swap(a, b);
   }
-  int64_t asq = a * a;
-  int64_t bsq = b * b;
-  int64_t csq = c * c;
-  if (asq < bsq + csq) {
-    res = 2;
-  }
-  if (asq == bsq + csq) {
-    res = 3;
-  }
-  if (asq > bsq + csq) {
-    res = 4;
-  }
-  if (a > b + c) {
-    res = 0;
+  const int64_t asq = a * a;
+  const int64_t bsq = b * b;
+  const int64_t csq = c * c;
+   if (a > b + c) {
+    retun 0;
   }
   if (a == b + c) {
-    res = 1;
+    return 1;
   }
-  return res;
+  if (asq < bsq + csq) {
+    return 2;
+  }
+  if (asq == bsq + csq) {
+    return 3;
+  }
+  if (asq > bsq + csq) {
+    return 4;
+  }
 }
