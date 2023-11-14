@@ -12,7 +12,7 @@ int** MakeSpiral(int n) {
       spiral_matrix[left_boundary][i] = ++cur_element_number;
     }
     if (cur_element_number >= n * n) {
-      return spiral_matrix;
+      break;
     }
     for (unsigned int i = left_boundary + 1; i <= right_boundary; ++i) {
       spiral_matrix[i][right_boundary] = ++cur_element_number;
