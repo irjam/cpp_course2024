@@ -20,7 +20,7 @@ int WhichTriangle(int a, int b, int c) {
   const int64_t asq = a * a;
   const int64_t bsq = b * b;
   const int64_t csq = c * c;
-   if (a > b + c) {
+  if (a > b + c) {
     return 0;
   }
   if (a == b + c) {
