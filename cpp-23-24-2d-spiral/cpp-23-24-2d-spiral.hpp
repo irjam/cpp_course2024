@@ -1,12 +1,12 @@
 int** MakeSpiral(int n) {
   unsigned int cur_element_number = 0;
   const unsigned int kBounder = n * n;
-  const unsigned int kUnsigned_n = n;
+  const unsigned int kSize = n;
   int** spiral_matrix = new int*[n];
-  for (unsigned int i = 0; i < kUnsigned_n; ++i) {
+  for (unsigned int i = 0; i < kSize; ++i) {
     spiral_matrix[i] = new int[n];
   }
-  unsigned int right_boundary = kUnsigned_n - 1;
+  unsigned int right_boundary = kSize - 1;
   unsigned int left_boundary = 0;
   while (cur_element_number < kBounder) {
     for (unsigned int i = left_boundary; i <= right_boundary; ++i) {
