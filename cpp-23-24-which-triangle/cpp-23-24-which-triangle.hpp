@@ -17,22 +17,20 @@ int WhichTriangle(int a, int b, int c) {
   if (b > a) {
     std::swap(a, b);
   }
-  const int64_t asq = 1ll * a * a;
-  const int64_t bsq = 1ll * b * b;
-  const int64_t csq = 1ll * c * c;
+  const int64_t kASquare = 1ll * a * a;
+  const int64_t kBSquare = 1ll * b * b;
+  const int64_t kCSquare = 1ll * c * c;
   if (a > b + c) {
     return 0;
   }
   if (a == b + c) {
     return 1;
   }
-  if (asq < bsq + csq) {
+  if (kASquare < kBSquare + kCSquare) {
     return 2;
   }
-  if (asq == bsq + csq) {
+  if (kASquare == kBSquare + kCSquare) {
     return 3;
   }
-  if (asq > bsq + csq) {
-    return 4;
-  }
+  return 4;
 }
