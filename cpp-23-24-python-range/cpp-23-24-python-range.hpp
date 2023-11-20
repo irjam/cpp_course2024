@@ -1,7 +1,7 @@
 #include <utility>
 
 std::pair<int, const int* > Range(int from, int to, int step = 1) {
-  size_t size = 0;
+  unsigned int size = 0;
   int* result = nullptr;
 
   if (from < to && step > 0) {
