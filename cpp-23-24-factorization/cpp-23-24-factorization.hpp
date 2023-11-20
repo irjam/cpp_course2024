@@ -2,7 +2,7 @@
 #include <vector>
 
 std::vector<int> factorize(int n) {
-  std::vector<unsigned int> factors;
+  std::vector<int> factors;
 
   for (unsigned int i = 2; i * i <= n; ++i) {
     while (n % i == 0) {
