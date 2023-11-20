@@ -18,7 +18,6 @@ std::pair<int, const int*> Range(int from, int to, int step = 1) {
       result[i] = val;
     }
   }
-  
   std::pair<int, const int*> ans(size, result);
   return ans;
 }
