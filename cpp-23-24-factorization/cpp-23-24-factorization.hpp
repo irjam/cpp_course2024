@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 
-std::vector<int> factorize(int n) {
+std::vector<int> Factorize(int n) {
   std::vector<int> factors;
 
   for (unsigned int i = 2; i * i <= n; ++i) {
