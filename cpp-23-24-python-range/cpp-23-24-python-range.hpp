@@ -1,6 +1,6 @@
 #include <utility>
 
-std::pair<int, const int* > Range(int from, int to, int step = 1) {
+std::pair<int, const int*> Range(int from, int to, int step = 1) {
   unsigned int size = 0;
   int* result = nullptr;
 
@@ -18,6 +18,6 @@ std::pair<int, const int* > Range(int from, int to, int step = 1) {
       result[i] = val;
     }
   }
-  std::pair<int, const int* > ans(size, result);
+  std::pair<int, const int*> ans(size, result);
   return ans;
 }
