@@ -4,14 +4,14 @@
 #include <vector>
 
 class RingBuffer {
-private:
+ private:
   std::vector<int> buf;
   size_t capac;
   size_t size;
   size_t last;
   size_t first;
 
-public:
+ public:
   explicit RingBuffer(size_t capacity)
       : capac(capacity), size(0), last(0), first(0) {
     buf.resize(capac);
