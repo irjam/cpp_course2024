@@ -6,16 +6,16 @@
 class RingBuffer {
  public:
   explicit RingBuffer(size_t capacity)
-      : capac_(capacity), size_(0), last_(0), first_(0), buf_(capac_) {}
+      : size_(0), last_(0), first_(0), buf_(capacity) {}
 
   size_t Size() const { return size_; }
 
   bool Empty() const { return size_ == 0; }
 
   bool TryPush(int element) {
-    if (size_ < capac_) {
+    if (size_ < buf_.size()) {
       buf_[last_] = element;
-      last_ = (last_ + 1) % capac_;
+      last_ = (last_ + 1) % buf_.size();
       ++size_;
       return true;
     }
@@ -25,7 +25,7 @@ class RingBuffer {
   bool TryPop(int* element) {
     if (size_ != 0) {
       *element = buf_[first_];
-      first_ = (first_ + 1) % capac_;
+      first_ = (first_ + 1) % buf_.size();
       --size_;
       return true;
     }
@@ -33,7 +33,6 @@ class RingBuffer {
   }
  private:
   std::vector<int> buf_;
-  size_t capac_;
   size_t size_;
   size_t last_;
   size_t first_;
