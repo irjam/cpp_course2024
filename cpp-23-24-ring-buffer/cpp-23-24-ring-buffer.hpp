@@ -32,6 +32,7 @@ class RingBuffer {
     return false;
   }
   
+  
  private:
   std::vector<int> buf_;
   size_t size_;
