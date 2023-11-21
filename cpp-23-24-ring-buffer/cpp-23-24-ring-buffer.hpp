@@ -12,17 +12,14 @@ private:
   size_t first;
 
 public:
-  explicit RingBuffer(size_t capacity) : capac(capacity), size(0), last(0), first(0) {
+  explicit RingBuffer(size_t capacity)
+      : capac(capacity), size(0), last(0), first(0) {
     buf.resize(capac);
   }
 
-  size_t Size() const { 
-    return size; 
-  }
+  size_t Size() const { return size; }
 
-  bool Empty() const {
-    return size == 0; 
-  }
+  bool Empty() const { return size == 0; }
 
   bool TryPush(int element) {
     if (size < capac) {
@@ -34,7 +31,7 @@ public:
     return false;
   }
 
-  bool TryPop(int *element) {
+  bool TryPop(int* element) {
     if (size != 0) {
       *element = buf[first];
       first = (first + 1) % capac;
