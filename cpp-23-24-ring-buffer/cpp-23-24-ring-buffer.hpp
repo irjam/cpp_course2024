@@ -33,8 +33,8 @@ class RingBuffer {
   }
 
  private:
-  std::vector<int> buf_;
   size_t size_;
   size_t last_;
   size_t first_;
+  std::vector<int> buf_;
 };
