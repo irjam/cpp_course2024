@@ -6,7 +6,7 @@
 class RingBuffer {
  public:
   explicit RingBuffer(size_t capacity)
-      : capac_(capacity), size_(0), last_(0), first_(0) , buf_.resize(capac_) {
+      : capac_(capacity), size_(0), last_(0), first_(0) , buf_(capac_) {
   }
 
   size_t Size() const { return size_; }
