@@ -24,7 +24,7 @@ class RingBuffer {
   }
 
   bool TryPop(int* element) {
-    if (size != 0) {
+    if (size_ != 0) {
       *element = buf_[first_];
       first_ = (first_ + 1) % capac_;
       --size_;
