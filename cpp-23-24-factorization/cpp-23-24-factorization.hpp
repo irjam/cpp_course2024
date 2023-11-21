@@ -2,17 +2,18 @@
 #include <vector>
 
 std::vector<int> Factorize(int n) {
-  std::vector<int> factors;
+  std::vector<unsigned int> factors;
+  unsigned int num = n;
 
-  for (int i = 2; i * i <= n; ++i) {
-    while (n % i == 0) {
+  for (unsigned int i = 2; i * i <= num; ++i) {
+    while (num % i == 0) {
       factors.push_back(i);
-      n /= i;
+      num /= i;
     }
   }
 
-  if (n > 1) {
-    factors.push_back(n);
+  if (num > 1) {
+    factors.push_back(num);
   }
 
   return factors;
