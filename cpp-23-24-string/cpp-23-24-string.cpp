@@ -1,1 +1,118 @@
 #include "cpp-23-24-string.hpp"
+
+String::String() {
+  str_ = new char[1];
+  str_[0] = '\0';
+  size_ = 0;
+  capacity_ = 0;
+}
+
+String::String(size_t size, char character) : size_(size), capacity_(size) {
+  str_ = new char[size + 1];
+  memset(str_, character, size);
+  str_[size] = '\0';
+}
+
+String::String(const char* str) {
+  size_ = strlen(str);
+  capacity_ = size_;
+  str_ = new char[capacity_ + 1];
+  strcpy(str_, str);
+}
+
+String::String(const String& str) {
+  str_ = new char[str.Capacity() + 1];
+  strcpy(str_, str.Data());
+  size_ = str.Size();
+  capacity_ = str.Capacity();
+}
+
+String& String::operator=(const String& str) {
+  if (*this == str) {
+    return *this;
+  }
+  delete[] str_;
+  str_ = new char[str.capacity_ + 1];
+  strcpy(str_, str.Data());
+  size_ = str.size_;
+  capacity_ = str.capacity_;
+  return *this;
+}
+
+String::~String() { delete[] str_; }
+
+void String::Clear() { 
+  size_ = 0; 
+  str_[size_] = '\0';
+}
+
+bool String::Empty() const { return size_ == 0; }
+
+size_t String::Size() const { return size_; }
+
+size_t String::Capacity() const { return capacity_; }
+
+char* String::Data() { return str_; }
+
+const char* String::Data() const { return str_; }
+
+void String::PushBack(char character) {
+  if (capacity_ == size_) {
+    if (capacity_ == 0) {
+      capacity_ = 1;
+    }
+    Reserve(capacity_ * 2);
+  }
+  str_[size_] = character;
+  ++size_;
+  str_[size_] = '\0';
+}
+
+void String::PopBack() {
+  if (size_ != 0) {
+    --size_;
+    str_[size_] = '\0';
+  }
+}
+
+void String::Reserve(size_t new_cap) {
+  if (new_cap > capacity_) {
+    char* str = new char[new_cap + 1];
+    if (str_ != nullptr) {
+      strcpy(str, str_);
+    }
+    delete[] str_;
+    str_ = str;
+    capacity_ = new_cap;
+  }
+}
+
+void String::Resize(size_t new_size) {
+  if (new_size > capacity_) {
+    Reserve(new_size + 1);
+  }
+  size_ = new_size;
+}
+
+void String::Resize(size_t new_size, size_t character) {
+  if (new_size > capacity_) {
+    Resize(new_size);
+    memset(str_, character, new_size);
+  }
+}
+
+void String::ShrinkToFit() {
+  if (capacity_ > size_) {
+    char* str = new char[size_ + 1];
+    strcpy(str, str_);
+    delete[] str_;
+    str_ = str;
+    capacity_ = size_;
+  }
+}
+
+void String::Swap(String& other) {
+  std::swap(*this, other);
+  std::swap(capacity_, other.capacity_);
+  std::swap(size_, other.size_);
+}
