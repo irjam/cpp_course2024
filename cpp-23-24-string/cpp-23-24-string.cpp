@@ -116,3 +116,37 @@ void String::Swap(String& other) {
   std::swap(capacity_, other.capacity_);
   std::swap(size_, other.size_);
 }
+
+char& String::operator[](size_t ind) { return *(str_ + ind); }
+
+const char& String::operator[](size_t ind) const { return *(str_ + ind); }
+
+char& String::Front() { return str_[0]; }
+
+const char& String::Front() const { return str_[0]; }
+
+char& String::Back() { return str_[size_ - 1]; }
+
+const char& String::Back() const { return str_[size_ - 1]; }
+
+bool operator<(const String& str, const String& other) {
+  return strcmp(str.Data(), other.Data()) < 0;
+}
+
+bool operator!=(const String& str, const String& other) {
+  return strcmp(str.Data(), other.Data()) != 0;
+}
+
+bool operator>=(const String& str, const String& other) {
+  return !(str < other);
+}
+bool operator==(const String& str, const String& other) {
+  return !(str != other);
+}
+bool operator<=(const String& str, const String& other) {
+  return (str < other) or (str == other);
+}
+
+bool operator>(const String& str, const String& other) {
+  return !(str <= other);
+}
