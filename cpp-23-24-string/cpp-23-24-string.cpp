@@ -150,3 +150,33 @@ bool operator<=(const String& str, const String& other) {
 bool operator>(const String& str, const String& other) {
   return !(str <= other);
 }
+
+String& String::operator+=(const String& str) {
+  if (capacity_ < size_ + str.Size()) {
+    Reserve(std::max(size_ + str.Size(), 2 * capacity_));
+  }
+  strcat(str_, str.Data());
+  size_ += str.size_;
+  return *this;
+}
+
+String String::operator+(const String& str) const {
+  String temp;
+  temp += *this;
+  temp += str;
+  return temp;
+}
+
+String operator*(const String& str, size_t n) {
+  String temp;
+  temp.Reserve(n * str.Size());
+  for (size_t i = 0; i < n; ++i) {
+    temp += str;
+  }
+  return temp;
+}
+
+String& String::operator*=(size_t n) {
+  *this = *this * n;
+  return *this;
+}
