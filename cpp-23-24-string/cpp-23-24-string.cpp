@@ -17,12 +17,12 @@ String::String(const char* str) {
   size_ = strlen(str);
   capacity_ = size_;
   str_ = new char[capacity_ + 1];
-  strcpy(str_, str);
+  strlcpy(str_, str);
 }
 
 String::String(const String& str) {
   str_ = new char[str.Capacity() + 1];
-  strcpy(str_, str.Data());
+  strlcpy(str_, str.Data());
   size_ = str.Size();
   capacity_ = str.Capacity();
 }
@@ -33,7 +33,7 @@ String& String::operator=(const String& str) {
   }
   delete[] str_;
   str_ = new char[str.capacity_ + 1];
-  strcpy(str_, str.Data());
+  strlcpy(str_, str.Data());
   size_ = str.size_;
   capacity_ = str.capacity_;
   return *this;
@@ -79,7 +79,7 @@ void String::Reserve(size_t new_cap) {
   if (new_cap > capacity_) {
     char* str = new char[new_cap + 1];
     if (str_ != nullptr) {
-      strcpy(str, str_);
+      strlcpy(str, str_);
     }
     delete[] str_;
     str_ = str;
@@ -104,7 +104,7 @@ void String::Resize(size_t new_size, size_t character) {
 void String::ShrinkToFit() {
   if (capacity_ > size_) {
     char* str = new char[size_ + 1];
-    strcpy(str, str_);
+    strlcpy(str, str_);
     delete[] str_;
     str_ = str;
     capacity_ = size_;
