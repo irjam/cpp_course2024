@@ -24,7 +24,7 @@ class String {
   bool Empty() const;
   size_t Size() const;
   size_t Capacity() const;
-  const char* Data();
+  char* Data();
   const char* Data() const;
   void PushBack(char character);
   void PopBack();
