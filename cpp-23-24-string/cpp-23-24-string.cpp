@@ -42,8 +42,8 @@ String& String::operator=(const String& str) {
 String::~String() { delete[] str_; }
 
 void String::Clear() {
-  str_[0] = '\0'; 
-  size_ = 0; 
+  str_[0] = '\0';
+  size_ = 0;
 }
 
 bool String::Empty() const { return size_ == 0; }
