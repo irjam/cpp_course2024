@@ -180,3 +180,30 @@ String& String::operator*=(size_t n) {
   *this = *this * n;
   return *this;
 }
+
+String String::Join(const std::vector<String>& strings) const {
+  if (strings.empty()) {
+    return String("");
+  }
+  String res = strings[0];
+  for (size_t i = 1; i < strings.size(); ++i) {
+    res += *this + strings[i];
+  }
+  return res;
+}
+
+std::istream& operator>>(std::istream& input, String& str) {
+  char character;
+  while (input >> character) {
+    if (character != ' ' && character != '\t' && character != '\n' &&
+        character != '\f' && character != '\0' && character != '\v') {
+      str.PushBack(character);
+    }
+  }
+  return input;
+}
+
+std::ostream& operator<<(std::ostream& ostream, const String& str) {
+  ostream << str.Data();
+  return ostream;
+}
