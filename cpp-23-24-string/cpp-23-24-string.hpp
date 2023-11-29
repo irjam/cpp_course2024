@@ -39,12 +39,12 @@ class String {
   char& Back();
   const char& Back() const;
 
-  bool operator>(const String& str, const String& other);
-  bool operator>=(const String& str, const String& other);
-  bool operator<(const String& str, const String& other);
-  bool operator!=(const String& str, const String& other);
-  bool operator<=(const String& str, const String& other); 
-  bool operator==(const String& str, const String& other);
+  bool operator>(const String& other) const;
+  bool operator>=(const String& other) const;
+  bool operator<(const String& other) const;
+  bool operator!=(const String& other) const;
+  bool operator<=(const String& other) const; 
+  bool operator==(const String& other) const;
 
   String operator+(const String& str) const;
   String& operator+=(const String& str);
