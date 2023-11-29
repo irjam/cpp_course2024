@@ -181,6 +181,23 @@ String& String::operator*=(size_t n) {
   return *this;
 }
 
+std::vector<String> String::Split(const String& delim) {
+  std::vector<String> ans;
+  char* str = str_;
+  char* temp = strstr(str, delim.Data());
+  char* res = new char[size_];
+  while (temp != nullptr) {
+    strncpy(res, str, temp - str);
+    res[temp - str] = '\0';
+    ans.push_back(res);
+    str = temp + delim.Size();
+    temp = strstr(str, delim.Data());
+  }
+  ans.push_back(str);
+  delete[] res;
+  return ans;
+}
+
 String String::Join(const std::vector<String>& strings) const {
   if (strings.empty()) {
     return String("");
