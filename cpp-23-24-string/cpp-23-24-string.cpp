@@ -52,7 +52,7 @@ size_t String::Size() const { return size_; }
 
 size_t String::Capacity() const { return capacity_; }
 
-const char* String::Data() { return str_; }
+char* String::Data() { return str_; }
 
 const char* String::Data() const { return str_; }
 
