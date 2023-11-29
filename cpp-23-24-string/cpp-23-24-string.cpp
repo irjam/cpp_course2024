@@ -52,7 +52,7 @@ size_t String::Size() const { return size_; }
 
 size_t String::Capacity() const { return capacity_; }
 
-char* String::Data() { return str_; }
+const char* String::Data() { return str_; }
 
 const char* String::Data() const { return str_; }
 
@@ -179,23 +179,6 @@ String operator*(const String& str, size_t n) {
 String& String::operator*=(size_t n) {
   *this = *this * n;
   return *this;
-}
-
-std::vector<String> String::Split(const String& delim) {
-  std::vector<String> ans;
-  char* str = str_;
-  char* temp = strstr(str, delim.Data());
-  char* res = new char[size_];
-  while (temp != nullptr) {
-    strncpy(res, str, temp - str);
-    res[temp - str] = '\0';
-    ans.push_back(res);
-    str = temp + delim.Size();
-    temp = strstr(str, delim.Data());
-  }
-  ans.push_back(str);
-  delete[] res;
-  return ans;
 }
 
 String String::Join(const std::vector<String>& strings) const {
