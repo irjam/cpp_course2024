@@ -44,7 +44,7 @@ class String {
   bool operator>=(const String& other) const;
   bool operator<(const String& other) const;
   bool operator!=(const String& other) const;
-  bool operator<=(const String& other) const; 
+  bool operator<=(const String& other) const;
   bool operator==(const String& other) const;
 
   String operator+(const String& str) const;
