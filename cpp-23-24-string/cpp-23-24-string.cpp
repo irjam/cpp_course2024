@@ -150,7 +150,7 @@ bool String::operator>(const String& other) const {
 
 String& String::operator+=(const String& str) {
   if (capacity_ < size_ + str.Size()) {
-    Reserve(std::max(size_ + str.Size(), 2 * capacity_));
+    Reserve(std::max(size_ + str.Size() + 2, 2 * capacity_));
   }
   strcat(str_, str.Data());
   size_ += str.size_;
