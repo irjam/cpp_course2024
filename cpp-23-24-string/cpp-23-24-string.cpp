@@ -71,15 +71,13 @@ void String::PopBack() {
 }
 
 void String::Reserve(size_t new_cap) {
-  if (new_cap > capacity_) {
+  if (str_ == nullptr) {
+    str_ = new char[new_cap + 1];
+    capacity_ = new_cap;
+  } else {
     char* str = new char[new_cap + 1];
-    str[new_cap] = '\0';
-    if (str_ != nullptr) {
-      if (size_ > 0) {
-        strcpy(str, str_);
-      }
-      delete[] str_;
-    }
+    strcpy(str, str_);
+    delete[] str_;
     str_ = str;
     capacity_ = new_cap;
   }
