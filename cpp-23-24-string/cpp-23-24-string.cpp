@@ -72,9 +72,12 @@ void String::PopBack() {
 
 void String::Reserve(size_t new_cap) {
   if (new_cap > capacity_) {
-    char* str = new char[new_cap + 1];
+    char *str = new char[new_cap + 1];
+    str[new_cap] = '\0';
     if (str_ != nullptr) {
-      strcpy(str, str_);
+      if (size_ > 0) {
+        strcpy(str, str_);
+      }
       delete[] str_;
     }
     str_ = str;
