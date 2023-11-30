@@ -159,7 +159,7 @@ String& String::operator+=(const String& str) {
 
 String String::operator+(const String& str) const {
   String temp;
-  temp += *this;
+  temp = *this;
   temp += str;
   return temp;
 }
