@@ -74,6 +74,7 @@ void String::Reserve(size_t new_cap) {
   if (new_cap > capacity_) {
     if (str_ == nullptr) {
       str_ = new char[new_cap + 1];
+      str_[0] = '\0';
     } else {
       char* str = new char[new_cap + 1];
       strcpy(str, str_);
@@ -159,7 +160,8 @@ String& String::operator+=(const String& str) {
 
 String String::operator+(const String& str) const {
   String temp;
-  temp = *this;
+  temp.Reserve((*this).Size() + str.Size());
+  temp += *this;
   temp += str;
   return temp;
 }
