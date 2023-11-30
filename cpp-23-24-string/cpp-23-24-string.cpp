@@ -76,9 +76,7 @@ void String::Reserve(size_t new_cap) {
       str_ = new char[new_cap + 1];
     } else {
       char* str = new char[new_cap + 1];
-      if (str_ != nullptr) {
-        strcpy(str, str_);
-      }
+      strcpy(str, str_);
       delete[] str_;
       str_ = str;
     }
