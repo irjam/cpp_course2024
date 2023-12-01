@@ -90,7 +90,7 @@ void String::Resize(size_t new_size, size_t character) {
   if (new_size > capacity_) {
     Reserve(new_size + 1);
   }
-  for (size_t i = size; i < new_size; ++i) {
+  for (size_t i = size_; i < new_size; ++i) {
     str_[i] = static_cast<char>(character); 
   }
   size_ = new_size;
