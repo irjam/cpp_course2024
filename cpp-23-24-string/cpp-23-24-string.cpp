@@ -26,7 +26,9 @@ String& String::operator=(const String& str) {
   if (*this == str) {
     return *this;
   }
-  if(str_ != nullptr) {delete[] str_; }
+    if (str_ != nullptr) {
+    delete[] str_;
+  }
   str_ = new char[str.capacity_ + 1];
   strcpy(str_, str.Data());
   size_ = str.Size();
