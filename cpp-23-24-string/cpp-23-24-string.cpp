@@ -23,13 +23,12 @@ String::String(const String& str)
 }
 
 String& String::operator=(const String& str) {
-  if (*this == str) {
-    return *this;
+  if (str_ != nullptr) {
+    if (*this == str) {
+      return *this;
+    }
+    delete[] str_;
   }
-  if (str_ == nullptr) {
-    str_ = new char;
-  }
-  delete[] str_;
   str_ = new char[str.capacity_ + 1];
   strcpy(str_, str.Data());
   size_ = str.Size();
