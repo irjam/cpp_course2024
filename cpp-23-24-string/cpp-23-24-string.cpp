@@ -11,7 +11,7 @@ String::String(size_t size, char character)
 String::String(const char* str)
     : size_(strlen(str)),
       capacity_(strlen(str)),
-      str_(new char[capacity_ + 1]) {
+      str_(new char[strlen(str) + 1]) {
   strcpy(str_, str);
 }
 
