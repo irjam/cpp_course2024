@@ -177,14 +177,15 @@ String String::operator+(const String& str) const {
 String operator*(const String& str, size_t n) {
   String temp = str;
   temp *= n;
-  retun temp;
+  return temp;
 }
 
 String& String::operator*=(size_t n) {
+  String temp;
   if (n == 0) {
-    return "\0";
+    return temp;
   }
-  String temp = *this;
+  temp = *this;
   for (size_t i = 0; i < n - 1; ++i) {
     *this += temp;
   }
