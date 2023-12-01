@@ -1,6 +1,6 @@
 #include "cpp-23-24-string.hpp"
 
-String::String() : size_(0), capacity_(0), str_(new char) { str_[0] = '\0'; }
+String::String() : size_(0), capacity_(0), str_(nullptr) {}
 
 String::String(size_t size, char character)
     : size_(size), capacity_(size), str_(new char[size + 1]) {
