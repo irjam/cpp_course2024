@@ -175,15 +175,19 @@ String String::operator+(const String& str) const {
 }
 
 String operator*(const String& str, size_t n) {
-  String temp;
-  for (size_t i = 0; i < n; ++i) {
-    temp += str;
-  }
-  return temp;
+  String temp = str;
+  temp *= n;
+  retun temp;
 }
 
 String& String::operator*=(size_t n) {
-  *this = *this * n;
+  if (n == 0) {
+    return "\0";
+  }
+  String temp = *this;
+  for (size_t i = 0; i < n - 1; ++i) {
+    *this += temp;
+  }
   return *this;
 }
 
