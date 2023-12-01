@@ -174,7 +174,7 @@ String String::operator+(const String& str) const {
   return temp;
 }
 
-String String::operator*(const String& str, size_t n) {
+String operator*(const String& str, size_t n) {
   String temp;
   for (size_t i = 0; i < n; ++i) {
     temp += str;
