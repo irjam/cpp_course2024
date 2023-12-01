@@ -182,7 +182,7 @@ String operator*(const String& str, size_t n) {
 
 String& String::operator*=(size_t n) {
   if (n == 0) {
-    *this.Clear();
+    (*this).Clear();
     return *this;
   }
   String temp;
