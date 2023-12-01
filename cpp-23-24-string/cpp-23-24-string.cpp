@@ -2,16 +2,23 @@
 
 String::String() : size_(0), capacity_(0), str_(nullptr) {}
 
-String::String(size_t size, char character) : size_(size), capacity_(size), str_(new char[size + 1]) {
+String::String(size_t size, char character)
+    : size_(size), capacity_(size), str_(new char[size + 1]) {
   memset(str_, character, size);
   str_[size] = '\0';
 }
 
-String::String(const char* str) : size_(strlen(str)), capacity_(strlen(str)), str_(new char[capacity_ + 1]) {
+String::String(const char* str)
+    : size_(strlen(str)),
+      capacity_(strlen(str)),
+      str_(new char[capacity_ + 1]) {
   strcpy(str_, str);
 }
 
-String::String(const String& str) : size_(str.Size()), capacity_(str.Capacity()), str_(new char[str.Capacity() + 1]) {
+String::String(const String& str)
+    : size_(str.Size()),
+      capacity_(str.Capacity()),
+      str_(new char[str.Capacity() + 1]) {
   strcpy(str_, str.Data());
 }
 
@@ -91,7 +98,7 @@ void String::Resize(size_t new_size, size_t character) {
     Reserve(new_size + 1);
   }
   for (size_t i = size_; i < new_size; ++i) {
-    str_[i] = static_cast<char>(character); 
+    str_[i] = static_cast<char>(character);
   }
   size_ = new_size;
   str_[size_] = '\0';
