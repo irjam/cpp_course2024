@@ -1,25 +1,18 @@
 #include "cpp-23-24-string.hpp"
 
-String::String() : str_(nullptr), size_(0), capacity_(0) {}
+String::String() : size_(0), capacity_(0), str_(nullptr) {}
 
-String::String(size_t size, char character) : size_(size), capacity_(size) {
-  str_ = new char[size + 1];
+String::String(size_t size, char character) : size_(size), capacity_(size), str_(new char[size + 1]) {
   memset(str_, character, size);
   str_[size] = '\0';
 }
 
-String::String(const char* str) {
-  size_ = strlen(str);
-  capacity_ = size_;
-  str_ = new char[capacity_ + 1];
+String::String(const char* str) : size_(strlen(str)), capacity_(strlen(str)), str_(new char[capacity_ + 1]) {
   strcpy(str_, str);
 }
 
-String::String(const String& str) {
-  str_ = new char[str.Capacity() + 1];
+String::String(const String& str) : size_(str.Size()), capacity_(str.Capacity()), str_(new char[str.Capacity() + 1]) {
   strcpy(str_, str.Data());
-  size_ = str.Size();
-  capacity_ = str.Capacity();
 }
 
 String& String::operator=(const String& str) {
@@ -29,8 +22,8 @@ String& String::operator=(const String& str) {
   delete[] str_;
   str_ = new char[str.capacity_ + 1];
   strcpy(str_, str.Data());
-  size_ = str.size_;
-  capacity_ = str.capacity_;
+  size_ = str.Size();
+  capacity_ = str.Capacity();
   return *this;
 }
 
@@ -90,13 +83,18 @@ void String::Resize(size_t new_size) {
     Reserve(new_size + 1);
   }
   size_ = new_size;
+  str_[size_] = '\0';
 }
 
 void String::Resize(size_t new_size, size_t character) {
   if (new_size > capacity_) {
-    Resize(new_size);
-    memset(str_, character, new_size);
+    Reserve(new_size + 1);
   }
+  for (size_t i = size; i < new_size; ++i) {
+    str_[i] = static_cast<char>(character); 
+  }
+  size_ = new_size;
+  str_[size_] = '\0';
 }
 
 void String::ShrinkToFit() {
@@ -150,9 +148,6 @@ bool String::operator>(const String& other) const {
 }
 
 String& String::operator+=(const String& str) {
-  if (str_ == nullptr) {
-    Reserve(str.Size());
-  }
   if (capacity_ < size_ + str.Size()) {
     Reserve(std::max(size_ + str.Size(), 2 * capacity_));
   }
@@ -163,8 +158,7 @@ String& String::operator+=(const String& str) {
 
 String String::operator+(const String& str) const {
   String temp;
-  temp.Reserve((*this).Size() + str.Size());
-  temp += *this;
+  temp = *this;
   temp += str;
   return temp;
 }
