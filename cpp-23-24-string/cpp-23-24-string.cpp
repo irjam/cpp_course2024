@@ -1,6 +1,6 @@
 #include "cpp-23-24-string.hpp"
 
-String::String() : size_(0), capacity_(0), str_(nullptr) {}
+String::String() : size_(0), capacity_(0), str_(new char) {}
 
 String::String(size_t size, char character)
     : size_(size), capacity_(size), str_(new char[size + 1]) {
@@ -157,13 +157,11 @@ bool String::operator>(const String& other) const {
 }
 
 String& String::operator+=(const String& str) {
-  if (str.Data() != nullptr) {
-    if (capacity_ < size_ + str.Size()) {
-      Reserve(std::max(size_ + str.Size(), 2 * capacity_));
-    }
-    strcat(str_, str.Data());
-    size_ += str.size_;
+  if (capacity_ < size_ + str.Size()) {
+    Reserve(std::max(size_ + str.Size(), 2 * capacity_));
   }
+  strcat(str_, str.Data());
+  size_ += str.size_;
   return *this;
 }
 
