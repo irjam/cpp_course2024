@@ -181,10 +181,11 @@ String operator*(const String& str, size_t n) {
 }
 
 String& String::operator*=(size_t n) {
-  String temp;
   if (n == 0) {
-    return temp;
+    *this.Clear();
+    return *this;
   }
+  String temp;
   temp = *this;
   for (size_t i = 0; i < n - 1; ++i) {
     *this += temp;
