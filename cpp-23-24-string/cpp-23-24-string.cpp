@@ -26,7 +26,7 @@ String& String::operator=(const String& str) {
   if (*this == str) {
     return *this;
   }
-    if (str_ != nullptr) {
+  if (str_ != nullptr) {
     delete[] str_;
   }
   str_ = new char[str.capacity_ + 1];
