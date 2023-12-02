@@ -52,10 +52,9 @@ class String {
 std::istream& operator>>(std::istream& input, String& str);
 std::ostream& operator<<(std::ostream& ostream, const String& str);
 
-bool operator>(const String& other) const;
-bool operator>=(const String& other) const;
-bool operator<(const String& other) const;
-bool operator!=(const String& other) const;
-bool operator<=(const String& other) const;
-bool operator==(const String& other) const;
-
+bool operator<(const String& str1, const String& str2);
+bool operator>(const String& str1, const String& str2);
+bool operator!=(const String& str1, const String& str2);
+bool operator==(const String& str1, const String& str2);
+bool operator<=(const String& str1, const String& str2);
+bool operator>=(const String& str1, const String& str2);
