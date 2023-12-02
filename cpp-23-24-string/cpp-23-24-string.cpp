@@ -176,7 +176,6 @@ String operator+(const String& str1, const String& str2) {
   return temp;
 }
 
-
 String operator*(const String& str, size_t n) {
   String temp = str;
   temp *= n;
