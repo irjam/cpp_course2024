@@ -49,10 +49,10 @@ class String {
 
   std::vector<String> Split(const String& delim = " ");
   String Join(const std::vector<String>& strings) const;
-  friend std::istream& operator>>(std::istream& input, String& str);
-  friend std::ostream& operator<<(std::ostream& ostream, const String& str);
+  std::istream& operator>>(std::istream& input, String& str);
+  std::ostream& operator<<(std::ostream& ostream, const String& str);
 
-private:
+ private:
   size_t size_;
   size_t capacity_;
   char* str_;
