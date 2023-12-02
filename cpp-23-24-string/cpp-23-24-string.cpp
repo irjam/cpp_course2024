@@ -134,26 +134,28 @@ char& String::Back() { return str_[size_ - 1]; }
 
 const char& String::Back() const { return str_[size_ - 1]; }
 
-bool operator<(const String& other) const {
-  return strcmp(str_, other.Data()) < 0;
+bool operator<(const String& str1, const String& str2) {
+  return strcmp(str1.Data(), str2.Data()) < 0;
 }
 
-bool operator!=(const String& other) const {
-  return strcmp(str_, other.Data()) != 0;
+bool operator>(const String& str1, const String& str2) {
+  return strcmp(str1.Data(), str2.Data()) > 0;
 }
 
-bool operator>=(const String& other) const {
-  return strcmp(str_, other.Data()) >= 0;
-}
-bool operator==(const String& other) const {
-  return strcmp(str_, other.Data()) == 0;
-}
-bool operator<=(const String& other) const {
-  return strcmp(str_, other.Data()) <= 0;
+bool operator==(const String& str1, const String& str2) {
+  return strcmp(str1.Data(), str2.Data()) == 0;
 }
 
-bool operator>(const String& other) const {
-  return strcmp(str_, other.Data()) > 0;
+bool operator!=(const String& str1, const String& str2) {
+  return strcmp(str1.Data(), str2.Data()) != 0;
+}
+
+bool operator<=(const String& str1, const String& str2) {
+  return !(str1 > str2);
+}
+
+bool operator>=(const String& str1, const String& str2) {
+  return !(str1 < str2);
 }
 
 String& String::operator+=(const String& str) {
