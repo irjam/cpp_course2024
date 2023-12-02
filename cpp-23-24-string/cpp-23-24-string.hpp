@@ -6,11 +6,6 @@
 #include <vector>
 
 class String {
- private:
-  size_t size_;
-  size_t capacity_;
-  char* str_;
-
  public:
   String();
   String(size_t size, char character);
@@ -56,4 +51,9 @@ class String {
   String Join(const std::vector<String>& strings) const;
   friend std::istream& operator>>(std::istream& input, String& str);
   friend std::ostream& operator<<(std::ostream& ostream, const String& str);
+
+private:
+  size_t size_;
+  size_t capacity_;
+  char* str_;
 };
