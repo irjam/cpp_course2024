@@ -168,10 +168,14 @@ String& String::operator+=(const String& str) {
 }
 
 String operator+(const String& str1, const String& str2) {
-  String str = str1;
-  str += str2;
-  return str;
+  String temp;
+  if ((str1).Data() != nullptr) {
+    temp = str1;
+  }
+  temp += str2;
+  return temp;
 }
+
 
 String operator*(const String& str, size_t n) {
   String temp = str;
