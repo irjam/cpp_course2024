@@ -35,13 +35,6 @@ class String {
   char& Back();
   const char& Back() const;
 
-  bool operator>(const String& other) const;
-  bool operator>=(const String& other) const;
-  bool operator<(const String& other) const;
-  bool operator!=(const String& other) const;
-  bool operator<=(const String& other) const;
-  bool operator==(const String& other) const;
-
   String operator+(const String& str) const;
   String& operator+=(const String& str);
   friend String operator*(const String& str, size_t n);
@@ -58,3 +51,11 @@ class String {
 
 std::istream& operator>>(std::istream& input, String& str);
 std::ostream& operator<<(std::ostream& ostream, const String& str);
+
+bool operator>(const String& other) const;
+bool operator>=(const String& other) const;
+bool operator<(const String& other) const;
+bool operator!=(const String& other) const;
+bool operator<=(const String& other) const;
+bool operator==(const String& other) const;
+
