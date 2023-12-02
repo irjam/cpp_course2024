@@ -167,13 +167,10 @@ String& String::operator+=(const String& str) {
   return *this;
 }
 
-String String::operator+(const String& str) const {
-  String temp;
-  if ((*this).Data() != nullptr) {
-    temp = *this;
-  }
-  temp += str;
-  return temp;
+String operator+(const String& str1, const String& str2) {
+  String str = str1;
+  str += str2;
+  return str;
 }
 
 String operator*(const String& str, size_t n) {
