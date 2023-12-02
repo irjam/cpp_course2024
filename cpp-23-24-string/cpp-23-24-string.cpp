@@ -222,12 +222,9 @@ String String::Join(const std::vector<String>& strings) const {
 }
 
 std::istream& operator>>(std::istream& input, String& str) {
-  char character;
-  while (input >> character) {
-    if (character != ' ' && character != '\t' && character != '\n' &&
-        character != '\f' && character != '\0' && character != '\v') {
-      str.PushBack(character);
-    }
+  char chr;
+  while (input >> chr and std::isspace(chr) == 0) {
+    str.PushBack(chr);
   }
   return input;
 }
