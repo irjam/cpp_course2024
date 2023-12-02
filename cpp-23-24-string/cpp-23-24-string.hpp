@@ -35,9 +35,7 @@ class String {
   char& Back();
   const char& Back() const;
 
-  String operator+(const String& str) const;
   String& operator+=(const String& str);
-  friend String operator*(const String& str, size_t n);
   String& operator*=(size_t n);
 
   std::vector<String> Split(const String& delim = " ");
@@ -51,6 +49,8 @@ class String {
 
 std::istream& operator>>(std::istream& input, String& str);
 std::ostream& operator<<(std::ostream& ostream, const String& str);
+String operator+(const String& str1, const String& str2);
+String operator*(const String& str, size_t n);
 
 bool operator<(const String& str1, const String& str2);
 bool operator>(const String& str1, const String& str2);
