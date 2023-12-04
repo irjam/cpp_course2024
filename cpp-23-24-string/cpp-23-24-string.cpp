@@ -181,7 +181,7 @@ String operator*(const String& str, size_t n) {
 
 String& String::operator*=(size_t n) {
   if (n == 0) {
-    (*this).Clear();
+    this->Clear();
     return *this;
   }
   String temp;
@@ -215,7 +215,8 @@ String String::Join(const std::vector<String>& strings) const {
   }
   String res = strings[0];
   for (size_t i = 1; i < strings.size(); ++i) {
-    res += *this + strings[i];
+    res += *this;
+    res += strings[i];
   }
   return res;
 }
