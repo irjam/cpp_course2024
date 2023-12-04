@@ -24,7 +24,7 @@ class String {
   void PushBack(char character);
   void PopBack();
   void Resize(size_t new_size);
-  void Resize(size_t new_size, size_t character);
+  void Resize(size_t new_size, char character);
   void Reserve(size_t new_cap);
   void ShrinkToFit();
   void Swap(String& other);
