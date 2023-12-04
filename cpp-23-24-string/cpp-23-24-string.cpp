@@ -39,8 +39,7 @@ String& String::operator=(const String& str) {
 String::~String() { delete[] str_; }
 
 void String::Clear() {
-  str_[0] = '\0';
-  size_ = 0;
+  str_[size_ = 0] = '\0';
 }
 
 bool String::Empty() const { return size_ == 0; }
@@ -95,12 +94,12 @@ void String::Resize(size_t new_size) {
   str_[size_] = '\0';
 }
 
-void String::Resize(size_t new_size, size_t character) {
+void String::Resize(size_t new_size, char character) {
   if (new_size > capacity_) {
     Reserve(new_size + 1);
   }
   for (size_t i = size_; i < new_size; ++i) {
-    str_[i] = static_cast<char>(character);
+    str_[i] = character;
   }
   size_ = new_size;
   str_[size_] = '\0';
