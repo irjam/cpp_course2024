@@ -15,7 +15,7 @@ String::String(const char* str)
   strcpy(str_, str);
 }
 
-String::String(const String& str) { *this = String(str.Data()); }
+String::String(const String& str) : String(str.Data()) {}
 
 String& String::operator=(const String& str) {
   if (str_ != nullptr) {
