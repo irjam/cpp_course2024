@@ -27,7 +27,7 @@ String& String::operator=(const String& str) {
   str_ = new char[str.capacity_ + 1];
   size_ = str.Size();
   capacity_ = str.Capacity();
-  if(str.Data() != nullptr){
+  if(str.Data() != nullptr) {
     strcpy(str_, str.Data());
   } else {
     str_ = new char();
