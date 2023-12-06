@@ -15,12 +15,7 @@ String::String(const char* str)
   strcpy(str_, str);
 }
 
-String::String(const String& str)
-    : size_(str.Size()),
-      capacity_(str.Capacity()),
-      str_(new char[str.Capacity() + 1]) {
-  strcpy(str_, str.Data());
-}
+String::String(const String& str) { *this = String(str.Data()); }
 
 String& String::operator=(const String& str) {
   if (str_ != nullptr) {
