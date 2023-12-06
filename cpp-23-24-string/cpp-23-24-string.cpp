@@ -25,9 +25,14 @@ String& String::operator=(const String& str) {
     delete[] str_;
   }
   str_ = new char[str.capacity_ + 1];
-  strcpy(str_, str.Data());
   size_ = str.Size();
   capacity_ = str.Capacity();
+  if(str.Data() != nullptr){
+    strcpy(str_, str.Data());
+  } else {
+    str_ = new char();
+    str_[size_] = '\0';
+  }
   return *this;
 }
 
