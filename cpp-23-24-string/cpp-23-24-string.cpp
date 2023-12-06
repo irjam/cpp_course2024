@@ -161,9 +161,7 @@ String& String::operator+=(const String& str) {
 
 String operator+(const String& str1, const String& str2) {
   String temp;
-  if ((str1).Data() != nullptr) {
-    temp = str1;
-  }
+  temp = str1;
   temp += str2;
   return temp;
 }
