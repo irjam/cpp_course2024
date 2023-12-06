@@ -24,13 +24,12 @@ String& String::operator=(const String& str) {
     }
     delete[] str_;
   }
-  str_ = new char[str.capacity_ + 1];
   size_ = str.Size();
   capacity_ = str.Capacity();
+  str_ = new char[str.capacity_ + 1];
   if (str.Data() != nullptr) {
     strcpy(str_, str.Data());
   } else {
-    str_ = new char();
     str_[size_] = '\0';
   }
   return *this;
