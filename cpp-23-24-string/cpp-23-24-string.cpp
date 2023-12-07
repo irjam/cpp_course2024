@@ -164,8 +164,7 @@ String& String::operator+=(const String& str) {
 }
 
 String operator+(const String& str1, const String& str2) {
-  String temp;
-  temp = str1;
+  String temp(str1);
   temp += str2;
   return temp;
 }
