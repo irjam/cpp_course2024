@@ -8,7 +8,7 @@ String::String(size_t size, char character)
   str_[size] = '\0';
 }
 
-size_t Strlen(cont char* str) {
+size_t Strlen(const char* str) {
   if (str == nullptr) {
     return 0;
   }
