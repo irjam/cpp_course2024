@@ -13,7 +13,7 @@ String::String(const char* str)
       capacity_(strlen(str)),
       str_(new char[strlen(str) + 1]) {
   if(str.Data() == nullptr){
-    str_[size] = '\0';
+    str_[size_] = '\0';
   } else {
     strcpy(str_, str);
   }
