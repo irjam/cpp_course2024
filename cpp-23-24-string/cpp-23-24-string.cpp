@@ -12,7 +12,7 @@ String::String(const char* str)
     : size_(strlen(str)),
       capacity_(strlen(str)),
       str_(new char[strlen(str) + 1]) {
-  if(str.Data() == nullptr){
+  if(str.str_ == nullptr){
     str_[size_] = '\0';
   } else {
     strcpy(str_, str);
