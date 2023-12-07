@@ -9,14 +9,21 @@ String::String(size_t size, char character)
 }
 
 String::String(const char* str)
-    : size_(strlen(str)),
-      capacity_(strlen(str)),
-      str_(new char[strlen(str) + 1]) {
+    : size_(Strlen(str)),
+      capacity_(Strlen(str)),
+      str_(new char[Strlen(str) + 1]) {
   if (str == nullptr) {
     str_[size_] = '\0';
   } else {
     strcpy(str_, str);
   }
+}
+
+size_t Strlen(cont char* str) {
+  if (str == nullptr) {
+    return 0;
+  }
+  return strlen(str);
 }
 
 String::String(const String& str) : String(str.Data()) {}
