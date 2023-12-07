@@ -8,6 +8,13 @@ String::String(size_t size, char character)
   str_[size] = '\0';
 }
 
+size_t Strlen(cont char* str) {
+  if (str == nullptr) {
+    return 0;
+  }
+  return strlen(str);
+}
+
 String::String(const char* str)
     : size_(Strlen(str)),
       capacity_(Strlen(str)),
@@ -17,13 +24,6 @@ String::String(const char* str)
   } else {
     strcpy(str_, str);
   }
-}
-
-size_t Strlen(cont char* str) {
-  if (str == nullptr) {
-    return 0;
-  }
-  return strlen(str);
 }
 
 String::String(const String& str) : String(str.Data()) {}
