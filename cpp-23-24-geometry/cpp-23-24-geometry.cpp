@@ -24,7 +24,7 @@ Vector& Vector::operator-=(const Vector& other) {
   return *this;
 }
 
-Vector& Vector::operator*=(const int64_t kScalar) {
+Vector& Vector::operator*=(int64_t kScalar) {
   x_ *= kScalar;
   y_ *= kScalar;
   return *this;
