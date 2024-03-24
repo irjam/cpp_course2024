@@ -5,7 +5,7 @@
 class Vector {
 public:
   Vector();
-  Vector(int64_t x_, int64_t y_);
+  Vector(int64_t x, int64_t y);
 
   int64_t GetX() const;
   int64_t GetY() const;
@@ -17,8 +17,8 @@ public:
   Vector operator-() const;
 
 private:
-  int64_t x = 0;
-  int64_t y = 0;
+  int64_t x_ = 0;
+  int64_t y_ = 0;
 };
 
 class Point;
@@ -34,78 +34,78 @@ public:
 
 class Point : public IShape {
 public:
-  Point(int64_t x_, int64_t y_);
+  Point(int64_t x, int64_t y);
 
   int64_t GetX() const;
   int64_t GetY() const;
-  void Move(const Vector& v);
-  bool ContainsPoint(const Point& a);
-  bool CrossSegment(const Segment& a);
+  void Move(const Vector& vec);
+  bool ContainsPoint(const Point& point);
+  bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
 private:
-  int64_t x = 0;
-  int64_t y = 0;
+  int64_t x_ = 0;
+  int64_t y_ = 0;
 };
 
 class Segment : public IShape {
 public:
-  Segment(Point a, Point b);
+  Segment(Point point1, Point point2);
 
   Point GetA() const;
   Point GetB() const;
-  void Move(const Vector& v);
-  bool ContainsPoint(const Point& a);
-  bool CrossSegment(const Segment& a);
+  void Move(const Vector& vec);
+  bool ContainsPoint(const Point& point);
+  bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
 private:
-  Point a;
-  Point b;
+  Point a_;
+  Point b_;
 };
 
 class Line : public IShape {
 public:
-  Line(Point a, Point b);
+  Line(Point point1, Point point2);
   int GetA() const;
   int GetB() const;
   int GetC() const;
-  void Move(const Vector& v);
-  bool ContainsPoint(const Point& a);
-  bool CrossSegment(const Segment& a);
+  void Move(const Vector& vec);
+  bool ContainsPoint(const Point& point);
+  bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
 private:
-  Point a;
-  Point b;
+  Point a_;
+  Point b_;
 };
 
 class Ray : public IShape {
 public:
-  Ray(Point a, Point b);
+  Ray(Point point1, Point point2);
   Point GetA() const;
   Vector GetVector() const;
-  void Move(const Vector& v);
-  bool ContainsPoint(const Point& a);
-  bool CrossSegment(const Segment& a);
+  void Move(const Vector& vec);
+  bool ContainsPoint(const Point& point);
+  bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
 private:
-  Point a;
-  Point b;
+  Point a_;
+  Point b_;
 };
 
 class Circle : public IShape {
 public:
-  Circle(Point a, size_t r);
+  Circle(Point point, size_t radius);
   Point GetCenter() const;
   size_t GetRadius() const;
-  void Move(const Vector& v);
-  bool ContainsPoint(const Point& a);
-  bool CrossSegment(const Segment& a);
+  void Move(const Vector& vec);
+  bool ContainsPoint(const Point& point);
+  bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
 private:
-  Point a;
-  size_t r;
+  Point a_;
+  size_t r_;
 };
