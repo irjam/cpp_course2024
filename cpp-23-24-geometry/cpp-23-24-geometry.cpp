@@ -68,19 +68,9 @@ bool Segment::ContainsPoint(const Point& point) {
   return 0 == vector_p && scalar_p <= 0;
 }
 bool Segment::CrossSegment(const Segment& segment) {
-  Vector ab(a_.GetX() - b_.GetX(), a_.GetY() - b_.GetY());
-  Vector ac(a_.GetX() - segment.GetA().GetX(),
-            a_.GetY() - segment.GetA().GetY());
-  Vector ad(a_.GetX() - segment.GetB().GetX(),
-            a_.GetY() - segment.GetB().GetY());
-
-  Vector cd(segment.GetA().GetX() - segment.GetB().GetX(),
-            segment.GetA().GetY() - segment.GetB().GetY());
-  Vector ca(segment.GetA().GetX() - a_.GetX(),
-            segment.GetA().GetY() - a_.GetY());
-  Vector cb(segment.GetA().GetX() - b_.GetX(),
-            segment.GetA().GetY() - b_.GetY());
-  return (ab ^ ac) * (ab ^ ad) <= 0 && (cd ^ ca) * (cd ^ cb) <= 0;
+  Ray ray1(a_,b_);
+  Ray ray2(b_,a_);
+  return ray1.CrossSegment(segment) && ray2.CrossSegment(segment);
 }
 IShape* Segment::Clone() { return new Segment(a_, b_); }
 
@@ -131,7 +121,7 @@ bool Ray::CrossSegment(const Segment& segment) {
   int64_t res1 = vector1 ^ vector2;
   int64_t res2 = vector4 ^ vector3;
   Line line(a_, b_);
-  return (res1 * res2 >= 0) && (line.CrossSegment(segment));
+  return ((res1 * res2 >= 0) && (line.CrossSegment(segment))) || a_.CrossSegment(segment);
 }
 IShape* Ray::Clone() { return new Ray(a_, b_); }
 
