@@ -65,7 +65,7 @@ bool Segment::ContainsPoint(const Point& point) {
   Vector vec2(b_.GetX() - point.GetX(), b_.GetY() - point.GetY());
   int64_t vector_p = vec1 ^ vec2;
   int64_t scalar_p = vec1 * vec2;
-  return 0 == vector_p && scalar_p < 0;
+  return 0 == vector_p && scalar_p <= 0;
 }
 bool Segment::CrossSegment(const Segment& segment) {
   Vector ab(a_.GetX() - b_.GetX(), a_.GetY() - b_.GetY());
