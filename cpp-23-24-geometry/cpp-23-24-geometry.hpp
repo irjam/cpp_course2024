@@ -5,15 +5,15 @@
 class Vector {
 public:
   Vector();
-  Vector(int64_t x, int64_t y);
+  Vector(int64_t pointx, int64_t pointy);
 
   int64_t GetX() const;
   int64_t GetY() const;
   int64_t operator*(const Vector& other) const;
   int64_t operator^(const Vector& other) const;
-  Vector &operator+=(const Vector& other);
-  Vector &operator-=(const Vector& other);
-  Vector &operator*=(const int64_t scalar);
+  Vector& operator+=(const Vector& other);
+  Vector& operator-=(const Vector& other);
+  Vector& operator*=(const int64_t scalar);
   Vector operator-() const;
 
 private:
@@ -26,15 +26,15 @@ class Segment;
 
 class IShape {
 public:
-  virtual void Move(const Vector& v);
-  virtual bool ContainsPoint(const Point& a);
-  virtual bool CrossSegment(const Segment& a);
+  virtual void Move(const Vector& vec);
+  virtual bool ContainsPoint(const Point& point);
+  virtual bool CrossSegment(const Segment& segment);
   virtual IShape* Clone();
 };
 
 class Point : public IShape {
 public:
-  Point(int64_t x, int64_t y);
+  Point(int64_t point1, int64_t point2);
 
   int64_t GetX() const;
   int64_t GetY() const;
