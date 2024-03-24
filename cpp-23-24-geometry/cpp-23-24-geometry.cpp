@@ -48,7 +48,7 @@ bool Point::CrossSegment(const Segment& segment) {
   Vector vec2(segment.GetB().GetX() - x_, segment.GetB().GetY() - y_);
   int64_t vector_p = vec1 ^ vec2;
   int64_t scalar_p = vec1 * vec2;
-  return 0 == vector_p && scalar_p < 0;
+  return 0 == vector_p && scalar_p <= 0;
 }
 IShape* Point::Clone() { return new Point(x_, y_); }
 
