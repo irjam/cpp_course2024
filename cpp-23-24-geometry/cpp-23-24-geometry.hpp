@@ -26,10 +26,10 @@ class Segment;
 
 class IShape {
 public:
-  virtual void Move(const Vector& vec);
-  virtual bool ContainsPoint(const Point& point);
-  virtual bool CrossSegment(const Segment& segment);
-  virtual IShape* Clone();
+  virtual void Move(const Vector& vec) = 0;
+  virtual bool ContainsPoint(const Point& point) = 0;
+  virtual bool CrossSegment(const Segment& segment) = 0;
+  virtual IShape* Clone() = 0;
 };
 
 class Point : public IShape {
