@@ -1,5 +1,6 @@
 #include "cpp-23-24-geometry.hpp"
 
+
 Vector::Vector() : x_(0), y_(0) {}
 Vector::Vector(int64_t pointx, int64_t pointy) : x_(pointx), y_(pointy) {}
 
@@ -50,7 +51,7 @@ bool Point::CrossSegment(const Segment& segment) {
   int64_t scalar_p = vec1 * vec2;
   return 0 == vector_p && scalar_p <= 0;
 }
-IShape* Point::Clone() { return new Point(x_, y_); }
+IShape *Point::Clone() { return new Point(x_, y_); }
 
 Segment::Segment(Point point1, Point point2) : a_(point1), b_(point2) {}
 
@@ -68,11 +69,11 @@ bool Segment::ContainsPoint(const Point& point) {
   return 0 == vector_p && scalar_p <= 0;
 }
 bool Segment::CrossSegment(const Segment& segment) {
-  Ray ray1(a_,b_);
-  Ray ray2(b_,a_);
+  Ray ray1(a_, b_);
+  Ray ray2(b_, a_);
   return ray1.CrossSegment(segment) && ray2.CrossSegment(segment);
 }
-IShape* Segment::Clone() { return new Segment(a_, b_); }
+IShape *Segment::Clone() { return new Segment(a_, b_); }
 
 Line::Line(Point point1, Point point2) : a_(point1), b_(point2) {}
 int Line::GetA() const { return b_.GetY() - a_.GetY(); }
@@ -92,7 +93,7 @@ bool Line::CrossSegment(const Segment& segment) {
               GetC()) <=
          0;
 }
-IShape* Line::Clone() { return new Line(a_, b_); }
+IShape *Line::Clone() { return new Line(a_, b_); }
 
 Ray::Ray(Point point1, Point point2) : a_(point1), b_(point2) {}
 Point Ray::GetA() const { return a_; }
@@ -121,9 +122,14 @@ bool Ray::CrossSegment(const Segment& segment) {
   int64_t res1 = vector1 ^ vector2;
   int64_t res2 = vector4 ^ vector3;
   Line line(a_, b_);
-  return ((res1 * res2 >= 0) && (line.CrossSegment(segment))) || a_.CrossSegment(segment);
+  if (res2 != 0) {
+    return ((res1 * res2 > 0) && (line.CrossSegment(segment))) ||
+           a_.CrossSegment(segment);
+  } else {
+    return ContainsPoint(segment.GetA()) || ContainsPoint(segment.GetB());
+  }
 }
-IShape* Ray::Clone() { return new Ray(a_, b_); }
+IShape *Ray::Clone() { return new Ray(a_, b_); }
 
 Circle::Circle(Point point, size_t radius) : a_(point), r_(radius) {}
 Point Circle::GetCenter() const { return a_; }
@@ -150,7 +156,20 @@ bool Circle::CrossSegment(const Segment& segment) {
     Point b_ = a_;
     b_.Move(vector4);
     Line line(a_, b_);
-    return line.CrossSegment(segment);
+    if ((segment.GetA().GetX() - a_.GetX()) *
+                    (segment.GetA().GetX() - a_.GetX()) +
+                (segment.GetA().GetY() - a_.GetY()) *
+                    (segment.GetA().GetY() - a_.GetY()) >=
+            r_ * r_ ||
+        (segment.GetB().GetX() - a_.GetX()) *
+                    (segment.GetB().GetX() - a_.GetX()) +
+                (segment.GetB().GetY() - a_.GetY()) *
+                    (segment.GetB().GetY() - a_.GetY()) >=
+            r_ * r_) {
+      return line.CrossSegment(segment);
+    } else {
+      return 0;
+    }
   }
 }
-IShape* Circle::Clone() { return new Circle(a_, r_); }
+IShape *Circle::Clone() { return new Circle(a_, r_); }
