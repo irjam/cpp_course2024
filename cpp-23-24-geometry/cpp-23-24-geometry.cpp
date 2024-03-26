@@ -32,9 +32,9 @@ Vector& Vector::operator*=(int64_t scalar) {
 
 Vector Vector::operator-() const { return Vector(-x_, -y_); }
 
-Vector Point::operator-(const Point kPoint1, const Point kPoint2) {
-  Vector res(kPoint1.GetX() - kPoint2.GetX(), kPoint1.GetY() - kPoint2.GetY());
-  return res;
+Vector Point::operator-(const Point& other) const {
+  Vector result(x_ - other.x_, y_ - other.y_);
+  return result;
 }
 
 Point::Point(int64_t point1, int64_t point2) : x_(point1), y_(point2) {}
