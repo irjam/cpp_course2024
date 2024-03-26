@@ -32,8 +32,8 @@ Vector& Vector::operator*=(int64_t scalar) {
 
 Vector Vector::operator-() const { return Vector(-x_, -y_); }
 
-Vector operator-(const Point kPoint1,const Point kPoint2) {
-  Vector res(kPoint1.GetX() - kPoint2.GetX(),kPoint1.GetY() - kPoint2.GetY());
+Vector operator-(const Point kPoint1, const Point kPoint2) {
+  Vector res(kPoint1.GetX() - kPoint2.GetX(), kPoint1.GetY() - kPoint2.GetY());
   return res;
 }
 
