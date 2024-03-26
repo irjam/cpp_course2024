@@ -42,6 +42,7 @@ class Point : public IShape {
   void Move(const Vector& vec);
   bool ContainsPoint(const Point& point);
   bool CrossSegment(const Segment& segment);
+  Vector operator-(const Point& other) const;
   IShape* Clone();
 
  private:
