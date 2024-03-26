@@ -130,7 +130,7 @@ bool Ray::CrossSegment(const Segment& segment) {
 IShape* Ray::Clone() { return new Ray(a_, b_); }
 
 Circle::Circle(Point point, size_t radius) : a_(point), r_(radius) {}
-Point Circle::GetCenter() const { return a_; }
+Point Circle::GetCentre() const { return a_; }
 size_t Circle::GetRadius() const { return r_; }
 void Circle::Move(const Vector& vec) { a_.Move(vec); }
 bool Circle::ContainsPoint(const Point& point) {
