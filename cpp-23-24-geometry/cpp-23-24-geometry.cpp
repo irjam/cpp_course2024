@@ -32,11 +32,6 @@ Vector& Vector::operator*=(int64_t scalar) {
 
 Vector Vector::operator-() const { return Vector(-x_, -y_); }
 
-Vector Point::operator-(const Point& other) const {
-  Vector result(x_ - other.x_, y_ - other.y_);
-  return result;
-}
-
 Point::Point(int64_t point1, int64_t point2) : x_(point1), y_(point2) {}
 
 int64_t Point::GetX() const { return x_; }
@@ -56,6 +51,10 @@ bool Point::CrossSegment(const Segment& segment) {
   return 0 == vector_p && scalar_p <= 0;
 }
 IShape* Point::Clone() { return new Point(x_, y_); }
+
+Vector operator-(const Point& point1, const Point& point2) {
+  return Vector(point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY());
+}
 
 Segment::Segment(Point point1, Point point2) : a_(point1), b_(point2) {}
 
