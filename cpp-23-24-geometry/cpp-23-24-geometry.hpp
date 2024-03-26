@@ -98,7 +98,7 @@ class Ray : public IShape {
 class Circle : public IShape {
  public:
   Circle(Point point, size_t radius);
-  Point GetCenter() const;
+  Point GetCentre() const;
   size_t GetRadius() const;
   void Move(const Vector& vec);
   bool ContainsPoint(const Point& point);
