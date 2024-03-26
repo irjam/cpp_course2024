@@ -125,9 +125,8 @@ bool Ray::CrossSegment(const Segment& segment) {
   if (res2 != 0) {
     return ((res1 * res2 > 0) && (line.CrossSegment(segment))) ||
            a_.CrossSegment(segment);
-  } else {
-    return ContainsPoint(segment.GetA()) || ContainsPoint(segment.GetB());
   }
+  return ContainsPoint(segment.GetA()) || ContainsPoint(segment.GetB());
 }
 IShape* Ray::Clone() { return new Ray(a_, b_); }
 
@@ -151,25 +150,23 @@ bool Circle::CrossSegment(const Segment& segment) {
   if ((vector1 ^ vector2) * (vector1 ^ vector2) >
       r_ * r_ *
           (vector3.GetX() * vector3.GetX() + vector3.GetY() * vector3.GetY())) {
-    return 0;
-  } else {
-    Point b_ = a_;
-    b_.Move(vector4);
-    Line line(a_, b_);
-    if ((segment.GetA().GetX() - a_.GetX()) *
-                    (segment.GetA().GetX() - a_.GetX()) +
-                (segment.GetA().GetY() - a_.GetY()) *
-                    (segment.GetA().GetY() - a_.GetY()) >=
-            r_ * r_ ||
-        (segment.GetB().GetX() - a_.GetX()) *
-                    (segment.GetB().GetX() - a_.GetX()) +
-                (segment.GetB().GetY() - a_.GetY()) *
-                    (segment.GetB().GetY() - a_.GetY()) >=
-            r_ * r_) {
-      return line.CrossSegment(segment);
-    } else {
-      return 0;
-    }
+    return false;
   }
+  Point newpoint = a_;
+  newpoint.Move(vector4);
+  Line line(a_, newpoint);
+  if ((segment.GetA().GetX() - a_.GetX()) *
+                  (segment.GetA().GetX() - a_.GetX()) +
+              (segment.GetA().GetY() - a_.GetY()) *
+                  (segment.GetA().GetY() - a_.GetY()) >=
+          r_ * r_ ||
+      (segment.GetB().GetX() - a_.GetX()) *
+                  (segment.GetB().GetX() - a_.GetX()) +
+              (segment.GetB().GetY() - a_.GetY()) *
+                  (segment.GetB().GetY() - a_.GetY()) >=
+          r_ * r_) {
+    return line.CrossSegment(segment);
+  }
+  return false;
 }
 IShape* Circle::Clone() { return new Circle(a_, r_); }
