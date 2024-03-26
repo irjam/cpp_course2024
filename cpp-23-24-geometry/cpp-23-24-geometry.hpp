@@ -32,7 +32,7 @@ class IShape {
   virtual void Move(const Vector& vec) = 0;
   virtual bool ContainsPoint(const Point& point) const = 0;
   virtual bool CrossSegment(const Segment& segment) const = 0;
-  virtual IShape* Clone() = 0;
+  virtual IShape* Clone() const = 0;
 };
 
 class Point : public IShape {
@@ -45,7 +45,7 @@ class Point : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Point* Clone();
+  Point* Clone() const override;
 
  private:
   int64_t x_ = 0;
@@ -64,7 +64,7 @@ class Segment : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Segment* Clone();
+  Segment* Clone() const override;
 
  private:
   Point a_;
@@ -82,7 +82,7 @@ class Line : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Line* Clone();
+  Line* Clone() const override;
 
  private:
   Point a_;
@@ -99,7 +99,7 @@ class Ray : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Ray* Clone();
+  Ray* Clone() const override;
 
  private:
   Point a_;
@@ -116,7 +116,7 @@ class Circle : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Circle* Clone();
+  Circle* Clone() const override;
 
  private:
   Point a_;
