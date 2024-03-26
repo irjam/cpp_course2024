@@ -3,7 +3,7 @@
 #include <iostream>
 
 class Vector {
-public:
+ public:
   Vector();
   Vector(int64_t pointx, int64_t pointy);
 
@@ -16,7 +16,7 @@ public:
   Vector& operator*=(int64_t scalar);
   Vector operator-() const;
 
-private:
+ private:
   int64_t x_ = 0;
   int64_t y_ = 0;
 };
@@ -25,7 +25,7 @@ class Point;
 class Segment;
 
 class IShape {
-public:
+ public:
   virtual void Move(const Vector& vec) = 0;
   virtual bool ContainsPoint(const Point& point) = 0;
   virtual bool CrossSegment(const Segment& segment) = 0;
@@ -33,7 +33,7 @@ public:
 };
 
 class Point : public IShape {
-public:
+ public:
   Point(int64_t point1, int64_t point2);
 
   int64_t GetX() const;
@@ -43,13 +43,13 @@ public:
   bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
-private:
+ private:
   int64_t x_ = 0;
   int64_t y_ = 0;
 };
 
 class Segment : public IShape {
-public:
+ public:
   Segment(Point point1, Point point2);
 
   Point GetA() const;
@@ -59,13 +59,13 @@ public:
   bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
-private:
+ private:
   Point a_;
   Point b_;
 };
 
 class Line : public IShape {
-public:
+ public:
   Line(Point point1, Point point2);
   int GetA() const;
   int GetB() const;
@@ -75,13 +75,13 @@ public:
   bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
-private:
+ private:
   Point a_;
   Point b_;
 };
 
 class Ray : public IShape {
-public:
+ public:
   Ray(Point point1, Point point2);
   Point GetA() const;
   Vector GetVector() const;
@@ -90,13 +90,13 @@ public:
   bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
-private:
+ private:
   Point a_;
   Point b_;
 };
 
 class Circle : public IShape {
-public:
+ public:
   Circle(Point point, size_t radius);
   Point GetCenter() const;
   size_t GetRadius() const;
@@ -105,7 +105,7 @@ public:
   bool CrossSegment(const Segment& segment);
   IShape* Clone();
 
-private:
+ private:
   Point a_;
   size_t r_;
 };
