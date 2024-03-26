@@ -28,7 +28,7 @@ class Segment;
 class IShape {
  public:
   IShape() = default;
-  virtual ~IShape() = default; 
+  virtual ~IShape() = default;
   virtual void Move(const Vector& vec) = 0;
   virtual bool ContainsPoint(const Point& point) = 0;
   virtual bool CrossSegment(const Segment& segment) = 0;
@@ -111,7 +111,7 @@ class Circle : public IShape {
  public:
   Circle(Point point, size_t radius);
   ~Circle() override = default;
-  
+ 
   Point GetCentre() const;
   size_t GetRadius() const;
   void Move(const Vector& vec);
