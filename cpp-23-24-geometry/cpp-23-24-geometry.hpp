@@ -13,7 +13,7 @@ public:
   int64_t operator^(const Vector& other) const;
   Vector& operator+=(const Vector& other);
   Vector& operator-=(const Vector& other);
-  Vector& operator*=(int64_t kScalar);
+  Vector& operator*=(const int64_t kScalar);
   Vector operator-() const;
 
 private:
