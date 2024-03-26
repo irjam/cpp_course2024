@@ -1,6 +1,5 @@
 #include "cpp-23-24-geometry.hpp"
 
-
 Vector::Vector() : x_(0), y_(0) {}
 Vector::Vector(int64_t pointx, int64_t pointy) : x_(pointx), y_(pointy) {}
 
