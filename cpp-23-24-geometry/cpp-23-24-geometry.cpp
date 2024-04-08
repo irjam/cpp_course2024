@@ -64,13 +64,7 @@ void Segment::Move(const Vector& vec) {
   a_.Move(vec);
   b_.Move(vec);
 }
-bool Segment::ContainsPoint(const Point& point) const {
-  Vector vec1(a_.GetX() - point.GetX(), a_.GetY() - point.GetY());
-  Vector vec2(b_.GetX() - point.GetX(), b_.GetY() - point.GetY());
-  int64_t vector_p = vec1 ^ vec2;
-  int64_t scalar_p = vec1 * vec2;
-  return 0 == vector_p && scalar_p <= 0;
-}
+bool Segment::ContainsPoint(const Point& point) const { return point.CrossSegment(*this); }
 bool Segment::CrossSegment(const Segment& segment) const {
   Ray ray1(a_, b_);
   Ray ray2(b_, a_);
