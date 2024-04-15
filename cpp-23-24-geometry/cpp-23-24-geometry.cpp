@@ -165,7 +165,8 @@ void Circle::Move(const Vector& vec) { a_.Move(vec); }
 bool Circle::ContainsPoint(const Point& point) const {
   int64_t distance = (point.GetX() - a_.GetX()) * (point.GetX() - a_.GetX()) +
                      (point.GetY() - a_.GetY()) * (point.GetY() - a_.GetY());
-  return distance <= r_ * r_;
+  int64_t res = r_ * r_ - distance;
+  return 0 <= res;
 }
 
 bool Circle::CrossSegment(const Segment& segment) const {
