@@ -49,7 +49,7 @@ bool Point::CrossSegment(const Segment& segment) const {
   int64_t scalar_p = vec1 * vec2;
   return 0 == vector_p && scalar_p <= 0;
 }
-Point* Point::Clone() const { return new Point(x_, y_); }
+IShape* Point::Clone() const { return new Point(x_, y_); }
 
 Vector operator-(const Point& point1, const Point& point2) {
   return Vector(point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY());
@@ -71,7 +71,7 @@ bool Segment::CrossSegment(const Segment& segment) const {
   Ray ray2(b_, a_);
   return ray1.CrossSegment(segment) && ray2.CrossSegment(segment);
 }
-Segment* Segment::Clone() const { return new Segment(a_, b_); }
+IShape* Segment::Clone() const { return new Segment(a_, b_); }
 
 Line::Line(Point point1, Point point2) : a_(point1), b_(point2) {}
 int Line::GetA() const { return b_.GetY() - a_.GetY(); }
@@ -91,7 +91,7 @@ bool Line::CrossSegment(const Segment& segment) const {
               GetC()) <=
          0;
 }
-Line* Line::Clone() const { return new Line(a_, b_); }
+IShape* Line::Clone() const { return new Line(a_, b_); }
 
 Ray::Ray(Point point1, Point point2) : a_(point1), b_(point2) {}
 Point Ray::GetA() const { return a_; }
@@ -126,7 +126,7 @@ bool Ray::CrossSegment(const Segment& segment) const {
   }
   return ContainsPoint(segment.GetA()) || ContainsPoint(segment.GetB());
 }
-Ray* Ray::Clone() const { return new Ray(a_, b_); }
+IShape* Ray::Clone() const { return new Ray(a_, b_); }
 
 Circle::Circle(Point point, size_t radius) : a_(point), r_(radius) {}
 Point Circle::GetCentre() const { return a_; }
@@ -169,4 +169,4 @@ bool Circle::CrossSegment(const Segment& segment) const {
   }
   return false;
 }
-Circle* Circle::Clone() const { return new Circle(a_, r_); }
+IShape* Circle::Clone() const { return new Circle(a_, r_); }
