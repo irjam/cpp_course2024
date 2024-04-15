@@ -43,7 +43,7 @@ class Point : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Point* Clone() const override;
+  IShape* Clone() const override;
 
  private:
   int64_t x_ = 0;
@@ -61,7 +61,7 @@ class Segment : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Segment* Clone() const override;
+  IShape* Clone() const override;
 
  private:
   Point a_;
@@ -78,7 +78,7 @@ class Line : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Line* Clone() const override;
+  IShape* Clone() const override;
 
  private:
   Point a_;
@@ -94,7 +94,7 @@ class Ray : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Ray* Clone() const override;
+  IShape* Clone() const override;
 
  private:
   Point a_;
@@ -110,7 +110,7 @@ class Circle : public IShape {
   void Move(const Vector& vec) override;
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
-  Circle* Clone() const override;
+  IShape* Clone() const override;
 
  private:
   Point a_;
