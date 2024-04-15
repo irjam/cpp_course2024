@@ -165,12 +165,12 @@ void Circle::Move(const Vector& vec) { a_.Move(vec); }
 bool Circle::ContainsPoint(const Point& point) const {
   int64_t distance = (point.GetX() - a_.GetX()) * (point.GetX() - a_.GetX()) +
                      (point.GetY() - a_.GetY()) * (point.GetY() - a_.GetY());
-  int64_t res = r_ * r_ - distance;
-  return 0 <= res;
+  int64_t r_squre = r_ * r_;
+  return distance <= r_squre;
 }
 
 bool Circle::CrossSegment(const Segment& segment) const {
-  int64_t radius = r_;
+  int64_t radius = r_ * r_;
   Vector vector1(segment.GetA().GetX() - a_.GetX(),
                  segment.GetA().GetY() - a_.GetY());
   Vector vector2(segment.GetB().GetX() - a_.GetX(),
@@ -179,7 +179,7 @@ bool Circle::CrossSegment(const Segment& segment) const {
                  segment.GetA().GetY() - segment.GetB().GetY());
   Vector vector4(vector3.GetY(), -vector3.GetX());
   if ((vector1 ^ vector2) * (vector1 ^ vector2) >
-      radius * radius *
+      r_squre *
           (vector3.GetX() * vector3.GetX() + vector3.GetY() * vector3.GetY())) {
     return false;
   }
@@ -190,12 +190,12 @@ bool Circle::CrossSegment(const Segment& segment) const {
                   (segment.GetA().GetX() - a_.GetX()) +
               (segment.GetA().GetY() - a_.GetY()) *
                   (segment.GetA().GetY() - a_.GetY()) >=
-          radius * radius ||
+          r_squre ||
       (segment.GetB().GetX() - a_.GetX()) *
                   (segment.GetB().GetX() - a_.GetX()) +
               (segment.GetB().GetY() - a_.GetY()) *
                   (segment.GetB().GetY() - a_.GetY()) >=
-          radius * radius) {
+          r_squre) {
     return line.CrossSegment(segment);
   }
   return false;
