@@ -170,7 +170,7 @@ bool Circle::ContainsPoint(const Point& point) const {
 }
 
 bool Circle::CrossSegment(const Segment& segment) const {
-  int64_t radius = r_ * r_;
+  int64_t r_squre = r_ * r_;
   Vector vector1(segment.GetA().GetX() - a_.GetX(),
                  segment.GetA().GetY() - a_.GetY());
   Vector vector2(segment.GetB().GetX() - a_.GetX(),
