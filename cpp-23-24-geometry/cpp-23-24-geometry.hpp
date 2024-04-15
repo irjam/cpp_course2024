@@ -4,9 +4,8 @@
 
 class Vector {
  public:
-  Vector();
+  Vector() = default;
   Vector(int64_t pointx, int64_t pointy);
-  ~Vector() = default;
 
   int64_t GetX() const;
   int64_t GetY() const;
@@ -28,7 +27,6 @@ class Segment;
 class IShape {
  public:
   IShape() = default;
-  virtual ~IShape() = default;
   virtual void Move(const Vector& vec) = 0;
   virtual bool ContainsPoint(const Point& point) const = 0;
   virtual bool CrossSegment(const Segment& segment) const = 0;
@@ -38,7 +36,6 @@ class IShape {
 class Point : public IShape {
  public:
   Point(int64_t point1, int64_t point2);
-  ~Point() override = default;
 
   int64_t GetX() const;
   int64_t GetY() const;
@@ -57,7 +54,6 @@ Vector operator-(const Point& point1, const Point& point2);
 class Segment : public IShape {
  public:
   Segment(Point point1, Point point2);
-  ~Segment() override = default;
 
   Point GetA() const;
   Point GetB() const;
@@ -74,7 +70,6 @@ class Segment : public IShape {
 class Line : public IShape {
  public:
   Line(Point point1, Point point2);
-  ~Line() override = default;
 
   int GetA() const;
   int GetB() const;
@@ -92,7 +87,6 @@ class Line : public IShape {
 class Ray : public IShape {
  public:
   Ray(Point point1, Point point2);
-  ~Ray() override = default;
 
   Point GetA() const;
   Vector GetVector() const;
@@ -109,7 +103,6 @@ class Ray : public IShape {
 class Circle : public IShape {
  public:
   Circle(Point point, size_t radius);
-  ~Circle() override = default;
 
   Point GetCentre() const;
   size_t GetRadius() const;
