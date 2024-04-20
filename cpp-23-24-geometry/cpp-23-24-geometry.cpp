@@ -63,7 +63,8 @@ Vector operator-(const Point& point1, const Point& point2) {
   return Vector(point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY());
 }
 
-Segment::Segment(const Point& point1, const Point& point2) : a_(point1), b_(point2) {}
+Segment::Segment(const Point& point1, const Point& point2)
+    : a_(point1), b_(point2) {}
 
 Point Segment::GetA() const { return a_; }
 
