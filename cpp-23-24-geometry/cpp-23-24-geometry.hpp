@@ -53,7 +53,7 @@ Vector operator-(const Point& point1, const Point& point2);
 
 class Segment : public IShape {
  public:
-  Segment(Point point1, Point point2);
+  Segment(const Point& point1, const Point& point2);
 
   Point GetA() const;
   Point GetB() const;
@@ -69,7 +69,7 @@ class Segment : public IShape {
 
 class Line : public IShape {
  public:
-  Line(Point point1, Point point2);
+  Line(const Point& point1, const Point& point2);
 
   int GetA() const;
   int GetB() const;
@@ -86,7 +86,7 @@ class Line : public IShape {
 
 class Ray : public IShape {
  public:
-  Ray(Point point1, Point point2);
+  Ray(const Point& point1, const Point& point2);
 
   Point GetA() const;
   Vector GetVector() const;
@@ -102,7 +102,7 @@ class Ray : public IShape {
 
 class Circle : public IShape {
  public:
-  Circle(Point point, size_t radius);
+  Circle(const Point& point, size_t radius);
 
   Point GetCentre() const;
   size_t GetRadius() const;
