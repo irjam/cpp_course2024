@@ -26,7 +26,6 @@ class Segment;
 
 class IShape {
  public:
-  IShape() = default;
   virtual ~IShape() = default;
   virtual void Move(const Vector& vec) = 0;
   virtual bool ContainsPoint(const Point& point) const = 0;
