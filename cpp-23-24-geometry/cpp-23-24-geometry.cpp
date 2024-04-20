@@ -63,7 +63,7 @@ Vector operator-(const Point& point1, const Point& point2) {
   return Vector(point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY());
 }
 
-Segment::Segment(Point point1, Point point2) : a_(point1), b_(point2) {}
+Segment::Segment(const Point& point1, const Point& point2) : a_(point1), b_(point2) {}
 
 Point Segment::GetA() const { return a_; }
 
@@ -86,7 +86,7 @@ bool Segment::CrossSegment(const Segment& segment) const {
 
 IShape* Segment::Clone() const { return new Segment(a_, b_); }
 
-Line::Line(Point point1, Point point2) : a_(point1), b_(point2) {}
+Line::Line(const Point& point1, const Point& point2) : a_(point1), b_(point2) {}
 
 int Line::GetA() const { return b_.GetY() - a_.GetY(); }
 
@@ -113,7 +113,7 @@ bool Line::CrossSegment(const Segment& segment) const {
 
 IShape* Line::Clone() const { return new Line(a_, b_); }
 
-Ray::Ray(Point point1, Point point2) : a_(point1), b_(point2) {}
+Ray::Ray(const Point& point1, const Point& point2) : a_(point1), b_(point2) {}
 
 Point Ray::GetA() const { return a_; }
 
@@ -154,7 +154,7 @@ bool Ray::CrossSegment(const Segment& segment) const {
 
 IShape* Ray::Clone() const { return new Ray(a_, b_); }
 
-Circle::Circle(Point point, size_t radius) : a_(point), r_(radius) {}
+Circle::Circle(const Point& point, size_t radius) : a_(point), r_(radius) {}
 
 Point Circle::GetCentre() const { return a_; }
 
