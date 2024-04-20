@@ -116,4 +116,3 @@ class Circle : public IShape {
   Point a_;
   size_t r_;
 };
-
