@@ -26,6 +26,7 @@ class Segment;
 
 class IShape {
  public:
+  IShape() = default;
   virtual ~IShape() = default;
   virtual void Move(const Vector& vec) = 0;
   virtual bool ContainsPoint(const Point& point) const = 0;
@@ -53,7 +54,7 @@ Vector operator-(const Point& point1, const Point& point2);
 
 class Segment : public IShape {
  public:
-  Segment(Point& point1, Point& point2);
+  Segment(Point point1, Point point2);
 
   Point GetA() const;
   Point GetB() const;
@@ -69,7 +70,7 @@ class Segment : public IShape {
 
 class Line : public IShape {
  public:
-  Line(Point& point1, Point& point2);
+  Line(Point point1, Point point2);
 
   int GetA() const;
   int GetB() const;
@@ -86,7 +87,7 @@ class Line : public IShape {
 
 class Ray : public IShape {
  public:
-  Ray(Point& point1, Point& point2);
+  Ray(Point point1, Point point2);
 
   Point GetA() const;
   Vector GetVector() const;
@@ -102,7 +103,7 @@ class Ray : public IShape {
 
 class Circle : public IShape {
  public:
-  Circle(Point& point, size_t radius);
+  Circle(Point point, size_t radius);
 
   Point GetCentre() const;
   size_t GetRadius() const;
@@ -115,3 +116,4 @@ class Circle : public IShape {
   Point a_;
   size_t r_;
 };
+
