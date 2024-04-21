@@ -142,7 +142,7 @@ bool Ray::CrossSegment(const Segment& segment) const {
                       segment.GetB().GetY() - a_.GetY());
   Vector vector_a = GetVector();
   Vector vector_headtail(segment.GetA().GetX() - segment.GetB().GetX(),
-                        segment.GetA().GetY() - segment.GetB().GetY());
+                         segment.GetA().GetY() - segment.GetB().GetY());
   //head and tail of segment
   int64_t res1 = vector_heada ^ vector_taila;
   int64_t res2 = vector_headtail ^ vector_a;
