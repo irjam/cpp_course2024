@@ -136,15 +136,15 @@ bool Ray::ContainsPoint(const Point& point) const {
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
-  Vector vector1(segment.GetA().GetX() - a_.GetX(),
+  Vector vectorAa(segment.GetA().GetX() - a_.GetX(),
                  segment.GetA().GetY() - a_.GetY());
-  Vector vector2(segment.GetB().GetX() - a_.GetX(),
+  Vector vectorBa(segment.GetB().GetX() - a_.GetX(),
                  segment.GetB().GetY() - a_.GetY());
-  Vector vector3 = GetVector();
-  Vector vector4(segment.GetA().GetX() - segment.GetB().GetX(),
+  Vector vectora = GetVector();
+  Vector vectorAB(segment.GetA().GetX() - segment.GetB().GetX(),
                  segment.GetA().GetY() - segment.GetB().GetY());
-  int64_t res1 = vector1 ^ vector2;
-  int64_t res2 = vector4 ^ vector3;
+  int64_t res1 = vectorAa ^ vectorBa;
+  int64_t res2 = vectorAB ^ vectora;
   Line line(a_, b_);
   if (res2 != 0) {
     return ((res1 * res2 > 0) && (line.CrossSegment(segment))) ||
@@ -172,31 +172,30 @@ bool Circle::ContainsPoint(const Point& point) const {
 
 bool Circle::CrossSegment(const Segment& segment) const {
   int64_t r_squre = r_ * r_;
-  Vector vector1(segment.GetA().GetX() - a_.GetX(),
+  Vector vectorAa(segment.GetA().GetX() - a_.GetX(),
                  segment.GetA().GetY() - a_.GetY());
-  Vector vector2(segment.GetB().GetX() - a_.GetX(),
+  Vector vectorBa(segment.GetB().GetX() - a_.GetX(),
                  segment.GetB().GetY() - a_.GetY());
-  Vector vector3(segment.GetA().GetX() - segment.GetB().GetX(),
+  Vector vectorAB(segment.GetA().GetX() - segment.GetB().GetX(),
                  segment.GetA().GetY() - segment.GetB().GetY());
-  Vector vector4(vector3.GetY(), -vector3.GetX());
-  if ((vector1 ^ vector2) * (vector1 ^ vector2) >
+  Vector vector_ABorto(vectorAB.GetY(), -vectoraAB.GetX());
+  if ((vectorAa ^ vectorBa) * (vectorAa ^ vectorBa) >
       r_squre *
-          (vector3.GetX() * vector3.GetX() + vector3.GetY() * vector3.GetY())) {
+          (vectorAB.GetX() * vectorAB.GetX() + vectorAB.GetY() * vectorAB.GetY())) {
     return false;
   }
   Point newpoint = a_;
-  newpoint.Move(vector4);
+  newpoint.Move(vector_ABorto);
   Line line(a_, newpoint);
-  if ((segment.GetA().GetX() - a_.GetX()) *
+  int64_t Aa_squre = (segment.GetA().GetX() - a_.GetX()) *
                   (segment.GetA().GetX() - a_.GetX()) +
               (segment.GetA().GetY() - a_.GetY()) *
-                  (segment.GetA().GetY() - a_.GetY()) >=
-          r_squre ||
-      (segment.GetB().GetX() - a_.GetX()) *
+                  (segment.GetA().GetY() - a_.GetY());
+  int64_t Ba_squre = (segment.GetB().GetX() - a_.GetX()) *
                   (segment.GetB().GetX() - a_.GetX()) +
               (segment.GetB().GetY() - a_.GetY()) *
-                  (segment.GetB().GetY() - a_.GetY()) >=
-          r_squre) {
+                  (segment.GetB().GetY() - a_.GetY());
+  if (Aa_squre >= r_squre || Ba_squre >= r_squre) {
     return line.CrossSegment(segment);
   }
   return false;
