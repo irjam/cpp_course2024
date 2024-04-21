@@ -137,12 +137,12 @@ bool Ray::ContainsPoint(const Point& point) const {
 
 bool Ray::CrossSegment(const Segment& segment) const {
   Vector vector_heada(segment.GetA().GetX() - a_.GetX(),
-                 segment.GetA().GetY() - a_.GetY());
+                      segment.GetA().GetY() - a_.GetY());
   Vector vector_taila(segment.GetB().GetX() - a_.GetX(),
-                 segment.GetB().GetY() - a_.GetY());
+                      segment.GetB().GetY() - a_.GetY());
   Vector vector_a = GetVector();
   Vector vector_headtail(segment.GetA().GetX() - segment.GetB().GetX(),
-                 segment.GetA().GetY() - segment.GetB().GetY());
+                        segment.GetA().GetY() - segment.GetB().GetY());
   //head and tail of segment
   int64_t res1 = vector_heada ^ vector_taila;
   int64_t res2 = vector_headtail ^ vector_a;
@@ -174,15 +174,15 @@ bool Circle::ContainsPoint(const Point& point) const {
 bool Circle::CrossSegment(const Segment& segment) const {
   int64_t r_squre = r_ * r_;
   Vector vector_heada(segment.GetA().GetX() - a_.GetX(),
-                 segment.GetA().GetY() - a_.GetY());
+                      segment.GetA().GetY() - a_.GetY());
   Vector vector_taila(segment.GetB().GetX() - a_.GetX(),
-                 segment.GetB().GetY() - a_.GetY());
+                      segment.GetB().GetY() - a_.GetY());
   Vector vector_headtail(segment.GetA().GetX() - segment.GetB().GetX(),
-                 segment.GetA().GetY() - segment.GetB().GetY());
+                         segment.GetA().GetY() - segment.GetB().GetY());
   Vector vector_ortoheadtail(vector_headtail.GetY(), -vector_headtail.GetX());
   if ((vector_heada ^ vector_taila) * (vector_heada ^ vector_taila) >
-      r_squre *
-          (vector_headtail.GetX() * vector_headtail.GetX() + vector_headtail.GetY() * vector_headtail.GetY())) {
+      r_squre * (vector_headtail.GetX() * vector_headtail.GetX() +
+                 vector_headtail.GetY() * vector_headtail.GetY())) {
     return false;
   }
   Point newpoint = a_;
