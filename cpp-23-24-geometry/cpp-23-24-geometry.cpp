@@ -188,14 +188,14 @@ bool Circle::CrossSegment(const Segment& segment) const {
   Point newpoint = a_;
   newpoint.Move(vector_ortoheadtail);
   Line line(a_, newpoint);
-  int64_t heada_squre = (segment.GetA().GetX() - a_.GetX()) *
-                  (segment.GetA().GetX() - a_.GetX()) +
-              (segment.GetA().GetY() - a_.GetY()) *
-                  (segment.GetA().GetY() - a_.GetY());
-  int64_t taila_squre = (segment.GetB().GetX() - a_.GetX()) *
-                  (segment.GetB().GetX() - a_.GetX()) +
-              (segment.GetB().GetY() - a_.GetY()) *
-                  (segment.GetB().GetY() - a_.GetY());
+  int64_t heada_squre =
+      (segment.GetA().GetX() - a_.GetX()) *
+          (segment.GetA().GetX() - a_.GetX()) +
+      (segment.GetA().GetY() - a_.GetY()) * (segment.GetA().GetY() - a_.GetY());
+  int64_t taila_squre =
+      (segment.GetB().GetX() - a_.GetX()) *
+          (segment.GetB().GetX() - a_.GetX()) +
+      (segment.GetB().GetY() - a_.GetY()) * (segment.GetB().GetY() - a_.GetY());
   if (heada_squre >= r_squre || taila_squre >= r_squre) {
     return line.CrossSegment(segment);
   }
