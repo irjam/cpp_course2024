@@ -3,6 +3,156 @@
 #include <algorithm>
 #include <vector>
 
-template<size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T = int64_t>
 class Matrix {
+ public:
+  Matrix() : data(std::vector<std::vector<T>>(N, std::vector<T>(M, T()))) {}
+  Matrix(T elem) : data(std::vector<std::vector<T>>(N, std::vector<T>(M, elem))) {}
+  Matrix(std::vector<std::vector<T>> vec) : data(vec) {}
+  
+  T& operator()(size_t index1, size_t index2) { return data[index1][index2]; }
+
+  Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        data[i][j] += matrix(i, j);
+      }
+    }
+    return *this;
+  }
+
+  Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        data[i][j] -= matrix(i, j);
+      }
+    }
+    return *this;
+  }
+
+  Matrix<M, N, T> Transposed() {
+    Matrix<M, N, T> res_trans;
+    for (size_t i = 0; i < M; ++i) {
+      for (size_t j = 0; j < N; ++j) {
+        res_trans(i, j) = data[j][i];
+      }
+    }
+    return res_trans;
+  }
+
+  bool operator==(const Matrix<N, M, T>& matrix) const {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        if (data[i][j] != matrix(i, j)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+ private:
+  std::vector<std::vector<T>> data;
 };
+
+template <size_t N, typename T>
+class Matrix<N, N, T> {
+ public:
+  Matrix() : data(std::vector<std::vector<T>>(N, std::vector<T>(N, T()))) {}
+  Matrix(T elem) : data(std::vector<std::vector<T>>(N, std::vector<T>(N, elem))) {}
+  Matrix(std::vector<std::vector<T>> vec) : data(vec) {}
+  
+  T& operator()(size_t index1, size_t index2) { return data[index1][index2]; }
+
+  Matrix<N, N, T>& operator+=(const Matrix<N, N, T>& matrix) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < N; ++j) {
+        data[i][j] += matrix(i, j);
+      }
+    }
+    return *this;
+  }
+
+  Matrix<N, N, T>& operator-=(const Matrix<N, N, T>& matrix) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < N; ++j) {
+        data[i][j] -= matrix(i, j);
+      }
+    }
+    return *this;
+  }
+
+  Matrix<N, N, T> Transposed() {
+    Matrix<N, N, T> res_trans;
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < N; ++j) {
+        res_trans(i, j) = data[j][i];
+      }
+    }
+    return res_trans;
+  }
+
+  bool operator==(const Matrix<N, N, T>& matrix) const {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < N; ++j) {
+        if (data[i][j] != matrix(i, j)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  T Trace() {
+    T res = 0;
+    for (size_t i = 0; i < N; i++) {
+      res += data[i][i];
+    }
+    return res;
+  }
+ private:
+  std::vector<std::vector<T>> data;
+};
+
+template<size_t N, size_t M, typename T>
+Matrix<N, M, T> operator*(const Matrix<N, M, T>& matrix, const T& scalar) {
+    Matrix<N, M, T> result;
+    for (size_t i = 0; i < N; ++i) {
+        for (size_t j = 0; j < M; ++j) {
+            result(i, j) = matrix(i, j) * scalar;
+        }
+    }
+    return result;
+}
+
+template <size_t  N, size_t M, typename T>
+Matrix<N, M, T> operator*(T scalar, const Matrix<N, M, T>& matrix) {return matrix * scalar;}
+
+template <size_t  N, size_t M, typename T>
+Matrix<N, M, T> operator+(const Matrix<N, M, T>& matrix1, 
+                          const Matrix<N, M, T>& matrix2) {
+    Matrix<N, M, T> copy = matrix1;
+    copy += matrix2;
+    return copy;
+}
+
+template <size_t  N, size_t M, typename T>
+Matrix<N, M, T> operator-(const Matrix<N, M, T>& matrix1, 
+                          const Matrix<N, M, T>& matrix2){
+    Matrix<N, M, T> copy = matrix1;
+    copy -= matrix2;
+    return copy;
+}
+
+template<size_t N, size_t M, size_t K, typename T>
+Matrix<N, K, T> operator*(const Matrix<N, M, T>& matrix1, const Matrix<M, K, T>& matrix2) {
+    Matrix<N, K, T> result;
+    for (size_t i = 0; i < N; ++i) {
+        for (size_t j = 0; j < K; ++j) {
+            for (size_t k = 0; k < M; ++k) {
+                result(i, j) += matrix1(i, k) * matrix2(k, j);
+            }
+        }
+    }
+    return result;
+}
