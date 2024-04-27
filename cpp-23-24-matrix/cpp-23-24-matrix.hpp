@@ -6,12 +6,15 @@
 template <size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
-  Matrix() : data_(std::vector<std::vector<T>>(N, std::vector<T>(M, T()))) {}
-  Matrix(T elem)
-      : data_(std::vector<std::vector<T>>(N, std::vector<T>(M, elem))) {}
+  Matrix() { table_.resize(N, std::vector<T>(M)); }
+  Matrix(T elem) { table_.resize(N, std::vector<T>(M, elem)); }
   Matrix(std::vector<std::vector<T>> vec) : data_(vec) {}
 
   T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
+
+  const T& operator()(size_t index1, size_t index2) const {
+    return table_[index1][index2];
+  }
 
   Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix) {
     for (size_t i = 0; i < N; ++i) {
@@ -59,12 +62,15 @@ class Matrix {
 template <size_t N, typename T>
 class Matrix<N, N, T> {
  public:
-  Matrix() : data_(std::vector<std::vector<T>>(N, std::vector<T>(N, T()))) {}
-  Matrix(T elem)
-      : data_(std::vector<std::vector<T>>(N, std::vector<T>(N, elem))) {}
+  Matrix() { table_.resize(N, std::vector<T>(N)); }
+  Matrix(T elem) { table_.resize(N, std::vector<T>(N, elem)); }
   Matrix(std::vector<std::vector<T>> vec) : data_(vec) {}
 
   T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
+
+  const T& operator()(size_t index1, size_t index2) const {
+    return table_[index1][index2];
+  }
 
   Matrix<N, N, T>& operator+=(const Matrix<N, N, T>& matrix) {
     for (size_t i = 0; i < N; ++i) {
