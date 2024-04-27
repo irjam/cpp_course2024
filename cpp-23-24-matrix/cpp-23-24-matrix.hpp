@@ -134,7 +134,7 @@ Matrix<N, M, T> operator*(T scalar, const Matrix<N, M, T>& matrix) {
 
 template <size_t N, size_t M, typename T>
 Matrix<N, M, T> operator+(const Matrix<N, M, T>& matrix1,
-                           const Matrix<N, M, T>& matrix2) {
+                          const Matrix<N, M, T>& matrix2) {
   Matrix<N, M, T> copy = matrix1;
   copy += matrix2;
   return copy;
