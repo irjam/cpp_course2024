@@ -10,7 +10,7 @@ class Matrix {
   Matrix(T elem)
       : data_(std::vector<std::vector<T>>(N, std::vector<T>(M, elem))) {}
   Matrix(std::vector<std::vector<T>> vec) : data_(vec) {}
-  
+
   T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
 
   Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix) {
@@ -63,7 +63,7 @@ class Matrix<N, N, T> {
   Matrix(T elem)
       : data_(std::vector<std::vector<T>>(N, std::vector<T>(N, elem))) {}
   Matrix(std::vector<std::vector<T>> vec) : data_(vec) {}
-  
+
   T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
 
   Matrix<N, N, T>& operator+=(const Matrix<N, N, T>& matrix) {
@@ -112,6 +112,7 @@ class Matrix<N, N, T> {
     }
     return res;
   }
+
  private:
   std::vector<std::vector<T>> data_;
 };
