@@ -41,6 +41,24 @@ class Matrix<N, N, T> {
 };
 
 template <size_t N, size_t M, typename T>
+Matrix<N, M, T> operator*(const Matrix<N, M, T>& matrix, const T& scalar);
+
+template <size_t N, size_t M, typename T>
+Matrix<N, M, T> operator*(T scalar, const Matrix<N, M, T>& matrix);
+
+template <size_t N, size_t M, typename T>
+Matrix<N, M, T> operator+(const Matrix<N, M, T>& matrix1,
+                          const Matrix<N, M, T>& matrix2);
+
+template <size_t N, size_t M, typename T>
+Matrix<N, M, T> operator-(const Matrix<N, M, T>& matrix1,
+                          const Matrix<N, M, T>& matrix2);
+
+template <size_t N, size_t M, size_t K, typename T>
+Matrix<N, K, T> operator*(const Matrix<N, M, T>& matrix1,
+                          const Matrix<M, K, T>& matrix2);
+
+template <size_t N, size_t M, typename T>
 Matrix<N, M, T>::Matrix() {
   data_.resize(N, std::vector<T>(M));
 }
