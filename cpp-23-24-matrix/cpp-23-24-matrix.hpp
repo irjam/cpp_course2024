@@ -31,15 +31,15 @@ template <size_t N, size_t M, typename T = int64_t>
 Matrix<N, M, T>::Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
 
 template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T>::T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
+T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
 
 template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T>::const T& operator()(size_t index1, size_t index2) const {
+const T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) const {
   return data_[index1][index2];
 }
 
 template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T>::Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix) {
+Matrix<N, M, T>& Matrix<N, M, T>::operator+=(const Matrix<N, M, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
       data_[i][j] += matrix(i, j);
@@ -49,7 +49,7 @@ Matrix<N, M, T>::Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix) {
 }
 
 template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T>::Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix) {
+Matrix<N, M, T>& Matrix<N, M, T>::operator-=(const Matrix<N, M, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
       data_[i][j] -= matrix(i, j);
@@ -59,7 +59,7 @@ Matrix<N, M, T>::Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix) {
 }
 
 template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T>::Matrix<M, N, T> Transposed() {
+Matrix<M, N, T> Matrix<N, M, T>::Transposed() {
   Matrix<M, N, T> res_trans;
   for (size_t i = 0; i < M; ++i) {
     for (size_t j = 0; j < N; ++j) {
@@ -70,7 +70,7 @@ Matrix<N, M, T>::Matrix<M, N, T> Transposed() {
 }
 
 template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T>::bool operator==(const Matrix<N, M, T>& matrix) const {
+bool Matrix<N, M, T>::operator==(const Matrix<N, M, T>& matrix) const {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
       if (data_[i][j] != matrix(i, j)) {
