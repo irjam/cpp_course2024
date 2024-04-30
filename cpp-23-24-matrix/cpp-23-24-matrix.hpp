@@ -6,58 +6,80 @@
 template <size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
-  Matrix() { data_.resize(N, std::vector<T>(M)); }
-  Matrix(const T& elem) { data_.resize(N, std::vector<T>(M, elem)); }
-  Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
+  Matrix();
+  Matrix(const T& elem);
+  Matrix(const std::vector<std::vector<T>>& vec);
 
-  T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
-
-  const T& operator()(size_t index1, size_t index2) const {
-    return data_[index1][index2];
-  }
-
-  Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix) {
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < M; ++j) {
-        data_[i][j] += matrix(i, j);
-      }
-    }
-    return *this;
-  }
-
-  Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix) {
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < M; ++j) {
-        data_[i][j] -= matrix(i, j);
-      }
-    }
-    return *this;
-  }
-
-  Matrix<M, N, T> Transposed() {
-    Matrix<M, N, T> res_trans;
-    for (size_t i = 0; i < M; ++i) {
-      for (size_t j = 0; j < N; ++j) {
-        res_trans(i, j) = data_[j][i];
-      }
-    }
-    return res_trans;
-  }
-
-  bool operator==(const Matrix<N, M, T>& matrix) const {
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < M; ++j) {
-        if (data_[i][j] != matrix(i, j)) {
-          return false;
-        }
-      }
-    }
-    return true;
-  }
+  T& operator()(size_t index1, size_t index2);
+  const T& operator()(size_t index1, size_t index2) const;
+  Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix);
+  Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix);
+  Matrix<M, N, T> Transposed()
+  bool operator==(const Matrix<N, M, T>& matrix)
 
  private:
   std::vector<std::vector<T>> data_;
 };
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::Matrix() { data_.resize(N, std::vector<T>(M)); }
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::Matrix(const T& elem) { data_.resize(N, std::vector<T>(M, elem)); }
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::const T& operator()(size_t index1, size_t index2) const {
+  return data_[index1][index2];
+}
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix) {
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < M; ++j) {
+      data_[i][j] += matrix(i, j);
+    }
+  }
+  return *this;
+}
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix) {
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < M; ++j) {
+      data_[i][j] -= matrix(i, j);
+    }
+  }
+  return *this;
+}
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::Matrix<M, N, T> Transposed() {
+  Matrix<M, N, T> res_trans;
+  for (size_t i = 0; i < M; ++i) {
+    for (size_t j = 0; j < N; ++j) {
+      res_trans(i, j) = data_[j][i];
+    }
+  }
+  return res_trans;
+}
+
+template <size_t N, size_t M, typename T = int64_t>
+Matrix::bool operator==(const Matrix<N, M, T>& matrix) const {
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < M; ++j) {
+      if (data_[i][j] != matrix(i, j)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
 
 template <size_t N, typename T>
 class Matrix<N, N, T> {
