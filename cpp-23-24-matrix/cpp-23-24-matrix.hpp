@@ -29,7 +29,7 @@ class Matrix<N, N, T> {
   Matrix(const std::vector<std::vector<T>>& vec);
 
   T& operator()(size_t index1, size_t index2);
-  const T& operator()(size_t index1, size_t index2);
+  const T& operator()(size_t index1, size_t index2) const;
   Matrix<N, N, T>& operator+=(const Matrix<N, N, T>& matrix);
   Matrix<N, N, T>& operator-=(const Matrix<N, N, T>& matrix);
   Matrix<N, N, T> Transposed();
