@@ -7,8 +7,8 @@ template <size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
   Matrix() { data_.resize(N, std::vector<T>(M)); }
-  Matrix(T elem) { data_.resize(N, std::vector<T>(M, elem)); }
-  Matrix(std::vector<std::vector<T>> vec) : data_(vec) {}
+  Matrix(const T& elem) { data_.resize(N, std::vector<T>(M, elem)); }
+  Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
 
   T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
 
@@ -63,8 +63,8 @@ template <size_t N, typename T>
 class Matrix<N, N, T> {
  public:
   Matrix() { data_.resize(N, std::vector<T>(N)); }
-  Matrix(T elem) { data_.resize(N, std::vector<T>(N, elem)); }
-  Matrix(std::vector<std::vector<T>> vec) : data_(vec) {}
+  Matrix(const T& elem) { data_.resize(N, std::vector<T>(N, elem)); }
+  Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
 
   T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
 
