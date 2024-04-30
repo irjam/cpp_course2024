@@ -22,16 +22,22 @@ class Matrix {
 };
 
 template <size_t N, size_t M, typename T>
-Matrix<N, M, T>::Matrix() { data_.resize(N, std::vector<T>(M)); }
+Matrix<N, M, T>::Matrix() {
+  data_.resize(N, std::vector<T>(M));
+}
 
 template <size_t N, size_t M, typename T>
-Matrix<N, M, T>::Matrix(const T& elem) { data_.resize(N, std::vector<T>(M, elem)); }
+Matrix<N, M, T>::Matrix(const T& elem) {
+  data_.resize(N, std::vector<T>(M, elem));
+}
 
 template <size_t N, size_t M, typename T>
 Matrix<N, M, T>::Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
 
 template <size_t N, size_t M, typename T>
-T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
+T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) {
+  return data_[index1][index2];
+}
 
 template <size_t N, size_t M, typename T>
 const T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) const {
