@@ -15,7 +15,7 @@ class Matrix {
   Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix);
   Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix);
   Matrix<M, N, T> Transposed();
-  bool operator==(const Matrix<N, M, T>& matrix);
+  bool operator==(const Matrix<N, M, T>& matrix) const;
 
  private:
   std::vector<std::vector<T>> data_;
