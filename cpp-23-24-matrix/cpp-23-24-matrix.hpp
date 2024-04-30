@@ -21,6 +21,25 @@ class Matrix {
   std::vector<std::vector<T>> data_;
 };
 
+template <size_t N, typename T>
+class Matrix<N, N, T> {
+ public:
+  Matrix();
+  Matrix(const T& elem);
+  Matrix(const std::vector<std::vector<T>>& vec);
+
+  T& operator()(size_t index1, size_t index2);
+  const T& operator()(size_t index1, size_t index2);
+  Matrix<N, N, T>& operator+=(const Matrix<N, N, T>& matrix);
+  Matrix<N, N, T>& operator-=(const Matrix<N, N, T>& matrix);
+  Matrix<N, N, T> Transposed();
+  bool operator==(const Matrix<N, N, T>& matrix) const;
+  T Trace();
+
+ private:
+  std::vector<std::vector<T>> data_;
+};
+
 template <size_t N, size_t M, typename T>
 Matrix<N, M, T>::Matrix() {
   data_.resize(N, std::vector<T>(M));
@@ -88,68 +107,79 @@ bool Matrix<N, M, T>::operator==(const Matrix<N, M, T>& matrix) const {
 }
 
 template <size_t N, typename T>
-class Matrix<N, N, T> {
- public:
-  Matrix() { data_.resize(N, std::vector<T>(N)); }
-  Matrix(const T& elem) { data_.resize(N, std::vector<T>(N, elem)); }
-  Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
+Matrix<N, N, T>::Matrix() {
+  data_.resize(N, std::vector<T>(N));
+}
 
-  T& operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
+template <size_t N, typename T>
+Matrix<N, N, T>::Matrix(const T& elem) {
+  data_.resize(N, std::vector<T>(N, elem));
+}
 
-  const T& operator()(size_t index1, size_t index2) const {
-    return data_[index1][index2];
+template <size_t N, typename T>
+Matrix<N, N, T>::Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
+
+template <size_t N, typename T>
+T& Matrix<N, N, T>::operator()(size_t index1, size_t index2) {
+  return data_[index1][index2];
+}
+
+template <size_t N, typename T>
+const T& Matrix<N, N, T>::operator()(size_t index1, size_t index2) const {
+  return data_[index1][index2];
+}
+
+template <size_t N, typename T>
+Matrix<N, N, T>& Matrix<N, N, T>::operator+=(const Matrix<N, N, T>& matrix) {
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < N; ++j) {
+      data_[i][j] += matrix(i, j);
+    }
   }
+  return *this;
+}
 
-  Matrix<N, N, T>& operator+=(const Matrix<N, N, T>& matrix) {
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < N; ++j) {
-        data_[i][j] += matrix(i, j);
+template <size_t N, typename T>
+Matrix<N, N, T>& Matrix<N, N, T>::operator-=(const Matrix<N, N, T>& matrix) {
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < N; ++j) {
+      data_[i][j] -= matrix(i, j);
+    }
+  }
+  return *this;
+}
+
+template <size_t N, typename T>
+Matrix<N, N, T> Matrix<N, N, T>::Transposed() {
+  Matrix<N, N, T> res_trans;
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < N; ++j) {
+      res_trans(i, j) = data_[j][i];
+    }
+  }
+  return res_trans;
+}
+
+template <size_t N, typename T>
+bool Matrix<N, N, T>::operator==(const Matrix<N, N, T>& matrix) const {
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < N; ++j) {
+      if (data_[i][j] != matrix(i, j)) {
+        return false;
       }
     }
-    return *this;
   }
+  return true;
+}
 
-  Matrix<N, N, T>& operator-=(const Matrix<N, N, T>& matrix) {
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < N; ++j) {
-        data_[i][j] -= matrix(i, j);
-      }
-    }
-    return *this;
+template <size_t N, typename T>
+T Matrix<N, N, T>::Trace() {
+  T res = 0;
+  for (size_t i = 0; i < N; i++) {
+    res += data_[i][i];
   }
-
-  Matrix<N, N, T> Transposed() {
-    Matrix<N, N, T> res_trans;
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < N; ++j) {
-        res_trans(i, j) = data_[j][i];
-      }
-    }
-    return res_trans;
-  }
-
-  bool operator==(const Matrix<N, N, T>& matrix) const {
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < N; ++j) {
-        if (data_[i][j] != matrix(i, j)) {
-          return false;
-        }
-      }
-    }
-    return true;
-  }
-
-  T Trace() {
-    T res = 0;
-    for (size_t i = 0; i < N; i++) {
-      res += data_[i][i];
-    }
-    return res;
-  }
-
- private:
-  std::vector<std::vector<T>> data_;
-};
+  return res;
+}
 
 template <size_t N, size_t M, typename T>
 Matrix<N, M, T> operator*(const Matrix<N, M, T>& matrix, const T& scalar) {
