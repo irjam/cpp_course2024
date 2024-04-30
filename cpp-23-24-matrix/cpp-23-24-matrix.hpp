@@ -21,24 +21,24 @@ class Matrix {
   std::vector<std::vector<T>> data_;
 };
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 Matrix<N, M, T>::Matrix() { data_.resize(N, std::vector<T>(M)); }
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 Matrix<N, M, T>::Matrix(const T& elem) { data_.resize(N, std::vector<T>(M, elem)); }
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 Matrix<N, M, T>::Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) { return data_[index1][index2]; }
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 const T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) const {
   return data_[index1][index2];
 }
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 Matrix<N, M, T>& Matrix<N, M, T>::operator+=(const Matrix<N, M, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
@@ -48,7 +48,7 @@ Matrix<N, M, T>& Matrix<N, M, T>::operator+=(const Matrix<N, M, T>& matrix) {
   return *this;
 }
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 Matrix<N, M, T>& Matrix<N, M, T>::operator-=(const Matrix<N, M, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
@@ -58,7 +58,7 @@ Matrix<N, M, T>& Matrix<N, M, T>::operator-=(const Matrix<N, M, T>& matrix) {
   return *this;
 }
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 Matrix<M, N, T> Matrix<N, M, T>::Transposed() {
   Matrix<M, N, T> res_trans;
   for (size_t i = 0; i < M; ++i) {
@@ -69,7 +69,7 @@ Matrix<M, N, T> Matrix<N, M, T>::Transposed() {
   return res_trans;
 }
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 bool Matrix<N, M, T>::operator==(const Matrix<N, M, T>& matrix) const {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
