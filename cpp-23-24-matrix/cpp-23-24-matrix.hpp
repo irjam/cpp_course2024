@@ -63,10 +63,8 @@ Matrix<N, M, T>::Matrix() {
   data_.resize(N, std::vector<T>(M));
 }
 
-template <size_t N, size_t M, typename T>
-Matrix<N, M, T>::Matrix(const T& elem) {
-  data_.resize(N, std::vector<T>(M, elem));
-}
+template<size_t N, size_t M, typename T>
+Matrix<N, M, T>::Matrix(const T& elem) : data_(N, std::vector<T>(M, elem)) {}
 
 template <size_t N, size_t M, typename T>
 Matrix<N, M, T>::Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
@@ -129,10 +127,8 @@ Matrix<N, N, T>::Matrix() {
   data_.resize(N, std::vector<T>(N));
 }
 
-template <size_t N, typename T>
-Matrix<N, N, T>::Matrix(const T& elem) {
-  data_.resize(N, std::vector<T>(N, elem));
-}
+template<size_t N, typename T>
+Matrix<N, N, T>::Matrix(const T& elem) : data_(N, std::vector<T>(N, elem)) {}
 
 template <size_t N, typename T>
 Matrix<N, N, T>::Matrix(const std::vector<std::vector<T>>& vec) : data_(vec) {}
