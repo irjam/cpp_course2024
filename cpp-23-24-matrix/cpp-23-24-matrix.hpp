@@ -188,8 +188,8 @@ bool Matrix<N, N, T>::operator==(const Matrix<N, N, T>& matrix) const {
 
 template <size_t N, typename T>
 T Matrix<N, N, T>::Trace() {
-  T res = 0;
-  for (size_t i = 0; i < N; i++) {
+  T res = data_[0][0];
+  for (size_t i = 1; i < N; i++) {
     res += data_[i][i];
   }
   return res;
