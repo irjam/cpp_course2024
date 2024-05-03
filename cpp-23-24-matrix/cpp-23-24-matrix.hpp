@@ -78,7 +78,8 @@ const T& Matrix<N, M, T>::operator()(size_t index1, size_t index2) const {
 }
 
 template <size_t N, size_t M, typename T>
-const Matrix<N, M, T>& Matrix<N, M, T>::operator+=(const Matrix<N, M, T>& matrix) {
+const Matrix<N, M, T>& Matrix<N, M, T>::operator+=(
+    const Matrix<N, M, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
       data_[i][j] += matrix(i, j);
@@ -88,7 +89,8 @@ const Matrix<N, M, T>& Matrix<N, M, T>::operator+=(const Matrix<N, M, T>& matrix
 }
 
 template <size_t N, size_t M, typename T>
-const Matrix<N, M, T>& Matrix<N, M, T>::operator-=(const Matrix<N, M, T>& matrix) {
+const Matrix<N, M, T>& Matrix<N, M, T>::operator-=(
+    const Matrix<N, M, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
       data_[i][j] -= matrix(i, j);
@@ -140,7 +142,8 @@ const T& Matrix<N, N, T>::operator()(size_t index1, size_t index2) const {
 }
 
 template <size_t N, typename T>
-const Matrix<N, N, T>& Matrix<N, N, T>::operator+=(const Matrix<N, N, T>& matrix) {
+const Matrix<N, N, T>& Matrix<N, N, T>::operator+=(
+    const Matrix<N, N, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < N; ++j) {
       data_[i][j] += matrix(i, j);
@@ -150,7 +153,8 @@ const Matrix<N, N, T>& Matrix<N, N, T>::operator+=(const Matrix<N, N, T>& matrix
 }
 
 template <size_t N, typename T>
-const Matrix<N, N, T>& Matrix<N, N, T>::operator-=(const Matrix<N, N, T>& matrix) {
+const Matrix<N, N, T>& Matrix<N, N, T>::operator-=(
+    const Matrix<N, N, T>& matrix) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < N; ++j) {
       data_[i][j] -= matrix(i, j);
