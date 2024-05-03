@@ -14,7 +14,7 @@ class Matrix {
   const T& operator()(size_t index1, size_t index2) const;
   const Matrix<N, M, T>& operator+=(const Matrix<N, M, T>& matrix);
   const Matrix<N, M, T>& operator-=(const Matrix<N, M, T>& matrix);
-  Matrix<M, N, T> Transposed();
+  Matrix<M, N, T> Transposed() const;
   bool operator==(const Matrix<N, M, T>& matrix) const;
 
  private:
@@ -32,9 +32,9 @@ class Matrix<N, N, T> {
   const T& operator()(size_t index1, size_t index2) const;
   const Matrix<N, N, T>& operator+=(const Matrix<N, N, T>& matrix);
   const Matrix<N, N, T>& operator-=(const Matrix<N, N, T>& matrix);
-  Matrix<N, N, T> Transposed();
+  Matrix<N, N, T> Transposed() const;
   bool operator==(const Matrix<N, N, T>& matrix) const;
-  T Trace();
+  T Trace() const;
 
  private:
   std::vector<std::vector<T>> data_;
@@ -100,7 +100,7 @@ const Matrix<N, M, T>& Matrix<N, M, T>::operator-=(
 }
 
 template <size_t N, size_t M, typename T>
-Matrix<M, N, T> Matrix<N, M, T>::Transposed() {
+Matrix<M, N, T> Matrix<N, M, T>::Transposed() const {
   Matrix<M, N, T> res_trans;
   for (size_t i = 0; i < M; ++i) {
     for (size_t j = 0; j < N; ++j) {
@@ -164,7 +164,7 @@ const Matrix<N, N, T>& Matrix<N, N, T>::operator-=(
 }
 
 template <size_t N, typename T>
-Matrix<N, N, T> Matrix<N, N, T>::Transposed() {
+Matrix<N, N, T> Matrix<N, N, T>::Transposed() const {
   Matrix<N, N, T> res_trans;
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < N; ++j) {
@@ -187,7 +187,7 @@ bool Matrix<N, N, T>::operator==(const Matrix<N, N, T>& matrix) const {
 }
 
 template <size_t N, typename T>
-T Matrix<N, N, T>::Trace() {
+T Matrix<N, N, T>::Trace() const {
   T res = data_[0][0];
   for (size_t i = 1; i < N; i++) {
     res += data_[i][i];
