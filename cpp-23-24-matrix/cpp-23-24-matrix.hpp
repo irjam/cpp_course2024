@@ -41,6 +41,9 @@ class Matrix<N, N, T> {
 };
 
 template <size_t N, size_t M, typename T>
+Matrix<N, M, T> operator*=(Matrix<N, M, T>& matrix, const T& scalar);
+
+template <size_t N, size_t M, typename T>
 Matrix<N, M, T> operator*(const Matrix<N, M, T>& matrix, const T& scalar);
 
 template <size_t N, size_t M, typename T>
@@ -53,9 +56,6 @@ Matrix<N, M, T> operator+(const Matrix<N, M, T>& matrix1,
 template <size_t N, size_t M, typename T>
 Matrix<N, M, T> operator-(const Matrix<N, M, T>& matrix1,
                           const Matrix<N, M, T>& matrix2);
-
-template <size_t N, size_t M, typename T>
-Matrix<N, M, T> operator*=(const Matrix<N, M, T>& matrix, const T& scalar);
 
 template <size_t N, size_t M, size_t K, typename T>
 Matrix<N, K, T> operator*(const Matrix<N, M, T>& matrix1,
@@ -199,7 +199,7 @@ T Matrix<N, N, T>::Trace() const {
 }
 
 template <size_t N, size_t M, typename T>
-Matrix<N, M, T> operator*=(const Matrix<N, M, T>& matrix, const T& scalar) {
+Matrix<N, M, T> operator*=(Matrix<N, M, T>& matrix, const T& scalar) {
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
       matrix(i, j) = matrix(i, j) * scalar;
