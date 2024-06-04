@@ -90,12 +90,7 @@ template <typename T>
 Deque<T>::Deque()
     : left_iter_((block_number_ - 1) / 2, 0, this),
       right_iter_((block_number_ - 1) / 2, 0, this),
-      buffer_(block_number_) {
-  size_t idx = 0;
-  for (; idx < block_number_; ++idx) {
-    buffer_[idx] = reinterpret_cast<T*>(new char*[kBlockSize * sizeof(T)]);
-  }
-}
+      buffer_(block_number_) {}
 
 template <typename T>
 Deque<T>::Deque(const Deque& other)
