@@ -61,7 +61,9 @@ class Deque {
   const_iterator end() const;
 
   using iterator = CommonIterator<false>;
+  iterator begin();
   iterator begin() const;
+  iterator end();
   iterator end() const;
 
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
@@ -433,7 +435,17 @@ typename Deque<T>::iterator Deque<T>::begin() const {
 }
 
 template <typename T>
+typename Deque<T>::iterator Deque<T>::begin() {
+  return left_iter_;
+}
+
+template <typename T>
 typename Deque<T>::iterator Deque<T>::end() const {
+  return right_iter_;
+}
+
+template <typename T>
+typename Deque<T>::iterator Deque<T>::end() {
   return right_iter_;
 }
 
