@@ -213,7 +213,8 @@ void Deque<T>::push_front(const T& val) {
 
 template <typename T>
 void Deque<T>::push_back(const T& val) {
-  if ((right_iter_.pos != 0 || right_iter_.block != block_number_) && !buffer_.empty()) {
+  if ((right_iter_.pos != 0 || right_iter_.block != block_number_) &&
+      !buffer_.empty()) {
     new (&buffer_[right_iter_.block][right_iter_.pos]) T(val);
     ++right_iter_;
   } else {
