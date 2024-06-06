@@ -90,8 +90,7 @@ template <typename T>
 Deque<T>::Deque()
     : left_iter_((block_number_ - 1) / 2, 0, this),
       right_iter_((block_number_ - 1) / 2, 0, this),
-      buffer_(block_number_, nullptr) {
-}
+      buffer_(block_number_, nullptr) {}
 
 template <typename T>
 Deque<T>::Deque(const Deque& other)
