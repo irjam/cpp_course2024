@@ -88,8 +88,8 @@ class Deque {
 
 template <typename T>
 Deque<T>::Deque()
-    : left_iter_((block_number_ - 1) / 2, 0, this),
-      right_iter_((block_number_ - 1) / 2, 0, this),
+    : left_iter_((block_number_ - 1) / 2, 0, nullptr),
+      right_iter_((block_number_ - 1) / 2, 0, nullptr),
       buffer_(0) {}
 
 template <typename T>
