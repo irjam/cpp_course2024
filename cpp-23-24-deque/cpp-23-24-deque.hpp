@@ -56,23 +56,19 @@ class Deque {
 
   using const_iterator = CommonIterator<true>;
   const_iterator cbegin() const;
-  const_iterator begin() const;
   const_iterator cend() const;
-  const_iterator end() const;
 
   using iterator = CommonIterator<false>;
-  iterator begin();
-  iterator end();
+  iterator begin() const;
+  iterator end() const;
 
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-  const_reverse_iterator rbegin() const;
   const_reverse_iterator crbegin() const;
-  const_reverse_iterator rend() const;
   const_reverse_iterator crend() const;
 
   using reverse_iterator = std::reverse_iterator<iterator>;
-  reverse_iterator rbegin();
-  reverse_iterator rend();
+  reverse_iterator rbegin() const;
+  reverse_iterator rend() const;
 
   void erase(iterator target);
   void insert(iterator target, const T& val);
@@ -88,9 +84,14 @@ class Deque {
 
 template <typename T>
 Deque<T>::Deque()
-    : left_iter_((block_number_ - 1) / 2, 0, nullptr),
-      right_iter_((block_number_ - 1) / 2, 0, nullptr),
-      buffer_(0) {}
+    : left_iter_((block_number_ - 1) / 2, 0, this),
+      right_iter_((block_number_ - 1) / 2, 0, this),
+      buffer_(block_number_) {
+  size_t idx = 0;
+  for (; idx < block_number_; ++idx) {
+    buffer_[idx] = reinterpret_cast<T*>(new char*[kBlockSize * sizeof(T)]);
+  }
+}
 
 template <typename T>
 Deque<T>::Deque(const Deque& other)
@@ -200,7 +201,7 @@ const T& Deque<T>::at(size_t idx) const {
 
 template <typename T>
 void Deque<T>::push_front(const T& val) {
-  if ((left_iter_.pos != 0 || left_iter_.block != 0) && !buffer_.empty()) {
+  if (left_iter_.pos != 0 || left_iter_.block != 0) {
     --left_iter_;
     new (&buffer_[left_iter_.block][left_iter_.pos]) T(val);
   } else {
@@ -216,8 +217,7 @@ void Deque<T>::push_front(const T& val) {
 
 template <typename T>
 void Deque<T>::push_back(const T& val) {
-  if ((right_iter_.pos != 0 || right_iter_.block != block_number_) &&
-      !buffer_.empty()) {
+  if (right_iter_.pos != 0 || right_iter_.block != block_number_) {
     new (&buffer_[right_iter_.block][right_iter_.pos]) T(val);
     ++right_iter_;
   } else {
@@ -404,16 +404,6 @@ Deque<T>::CommonIterator<IsConst>::operator->() const {
 }
 
 template <typename T>
-typename Deque<T>::const_iterator Deque<T>::cbegin() const {
-  return left_iter_;
-}
-
-template <typename T>
-typename Deque<T>::const_iterator Deque<T>::begin() const {
-  return left_iter_;
-}
-
-template <typename T>
 typename Deque<T>::const_iterator Deque<T>::cend() const {
   return right_iter_;
 }
@@ -424,18 +414,13 @@ typename Deque<T>::const_iterator Deque<T>::end() const {
 }
 
 template <typename T>
-typename Deque<T>::iterator Deque<T>::begin() {
+typename Deque<T>::iterator Deque<T>::begin() const {
   return left_iter_;
 }
 
 template <typename T>
-typename Deque<T>::iterator Deque<T>::end() {
+typename Deque<T>::iterator Deque<T>::end() const {
   return right_iter_;
-}
-
-template <typename T>
-typename Deque<T>::const_reverse_iterator Deque<T>::rbegin() const {
-  return reverse_iterator(end());
 }
 
 template <typename T>
@@ -444,22 +429,17 @@ typename Deque<T>::const_reverse_iterator Deque<T>::crbegin() const {
 }
 
 template <typename T>
-typename Deque<T>::const_reverse_iterator Deque<T>::rend() const {
-  return reverse_iterator(begin());
-}
-
-template <typename T>
 typename Deque<T>::const_reverse_iterator Deque<T>::crend() const {
   return reverse_iterator(cbegin());
 }
 
 template <typename T>
-typename Deque<T>::reverse_iterator Deque<T>::rbegin() {
+typename Deque<T>::reverse_iterator Deque<T>::rbegin() const {
   return reverse_iterator(end());
 }
 
 template <typename T>
-typename Deque<T>::reverse_iterator Deque<T>::rend() {
+typename Deque<T>::reverse_iterator Deque<T>::rend() const {
   return reverse_iterator(begin());
 }
 
@@ -488,3 +468,4 @@ void Deque<T>::insert(iterator target, const T& val) {
   }
   push_front(val);
 }
+
