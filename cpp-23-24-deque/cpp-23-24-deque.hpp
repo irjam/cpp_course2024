@@ -457,12 +457,11 @@ void Deque<T>::erase(iterator target) {
 
 template <typename T>
 void Deque<T>::insert(iterator target, const T& val) {
-    if (target != begin()) {
-      push_back(val);
-      for (iterator it = end() - 1; it > target; --it) {
-        std::swap(*(it - 1), *it);
-      }
+  if (target != begin()) {
+    push_back(val);
+    for (iterator it = end() - 1; it > target; --it) {
+      std::swap(*(it - 1), *it);
     }
-    push_front(val);
+  }
+  push_front(val);
 }
-
