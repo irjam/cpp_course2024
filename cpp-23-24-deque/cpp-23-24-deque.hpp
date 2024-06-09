@@ -409,8 +409,8 @@ typename Deque<T>::const_iterator Deque<T>::cend() const {
 }
 
 template <typename T>
-typename Deque<T>::const_iterator Deque<T>::end() const {
-  return right_iter_;
+typename Deque<T>::const_iterator Deque<T>::cbegin() const {
+  return left_iter_;
 }
 
 template <typename T>
