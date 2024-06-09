@@ -463,6 +463,5 @@ void Deque<T>::insert(iterator target, const T& val) {
     std::swap(*(it - 1), *it);
   }
   *target = val;
-  return;
 }
 
