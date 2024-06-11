@@ -272,7 +272,7 @@ Deque<T>::CommonIterator<IsConst>::CommonIterator(size_t block, size_t pos,
 
 template <typename T>
 template <bool IsConst>
-typename Deque<T>::template CommonIterator<IsConst>::operator CommonIterator<true>() const {
+Deque<T>::CommonIterator<IsConst>::operator CommonIterator<true>() const {
   return CommonIterator<true>(block, pos, container);
 }
 
