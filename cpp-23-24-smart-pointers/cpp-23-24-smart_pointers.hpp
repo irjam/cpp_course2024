@@ -44,9 +44,11 @@ struct ControlBlock : public BaseControlBlock {
   }
   ~ControlBlock() = default;
 
-  void delete_ptr() { deleter(static_cast<T*>(BaseControlBlock::object)); }
+  void delete_ptr() override {
+    deleter(static_cast<T*>(BaseControlBlock::object));
+  }
 
-  void destroy() {
+  void destroy() override {
     block_alloc block_alloc(alloc);
     block_alloc_traits::deallocate(block_alloc, this, 1);
   }
@@ -112,29 +114,20 @@ class SharedPtr {
   SharedPtr(std::nullptr_t) : ptr_(nullptr) {}
   void swap(SharedPtr& other) {
     std::swap(ptr_, other.ptr_);
-    std::swap(ptr_, other.ptr);
+    std::swap(cptr_, other.cptr_);
   }
-
   template <typename Y, typename Alloc = std::allocator<T>>
   SharedPtr(Y* ptr) {
-    using block_type = control_block::ControlBlock<T, std::allocator<T>>;
+    using block_type =
+        control_block::ControlBlock<Y, std::default_delete<Y>, Alloc>;
     using control_block_alloc = typename std::allocator_traits<
-        std::allocator<T>>::template rebind_alloc<block_type>;
-    using block_alloc =
-        typename std::allocator_traits<Alloc>::template rebind_alloc<
-            control_block::ControlBlock<T, std::default_delete<T>, Alloc>>;
-    using control_alloc = std::allocator_traits<control_block::ControlBlock<T>>;
-    block_alloc alloc;
-    using control_default =
-        control_block::ControlBlock<T, std::default_delete<T>,
-                                    std::allocator<T>>;
-    using block_alloc_traits = typename std::allocator_traits<
-        Alloc>::template rebind_traits<control_default>;
-    cptr_ = block_alloc_traits::allocate(alloc, 1);
-    block_alloc_traits::construct(
-        alloc, reinterpret_cast<control_block::ControlBlock<T>*>(cptr_), ptr);
+        Alloc>::template rebind_alloc<block_type>;
+    control_block_alloc alloc;
+    cptr_ = std::allocator_traits<control_block_alloc>::allocate(alloc, 1);
+    std::allocator_traits<control_block_alloc>::construct(
+        alloc, static_cast<block_type*>(cptr_), ptr);
     ++cptr_->shared_counter;
-    ptr_ = static_cast<T*>(cptr_->object);
+    ptr_ = static_cast<T*>(ptr);
   }
   template <typename Y>
   void reset(Y* ptr) {
@@ -173,7 +166,7 @@ class SharedPtr {
   template <typename Y>
   SharedPtr(const SharedPtr<Y>& other) : cptr_(other.cptr_), ptr_(other.ptr_) {
     if (cptr_ != nullptr) {
-      ++other.cptr_->shared_counter;
+      ++cptr_->shared_counter;
     }
   }
 
@@ -186,7 +179,8 @@ class SharedPtr {
 
   template <typename Y>
   SharedPtr(const SharedPtr<Y>&& other) : ptr_(other.ptr_), cptr_(other.cptr_) {
-    other.ptr_ = other.cptr_ = nullptr;
+    other.ptr_ = nullptr;
+    other.cptr_ = nullptr;
   }
   template <typename Y>
   SharedPtr<T>& operator=(const SharedPtr<Y>& new_ptr) {
@@ -225,7 +219,6 @@ class SharedPtr {
     using control_alloc = std::allocator_traits<control_block::ControlBlock<T>>;
     using block_alloc_traits = typename alloc_traits::template rebind_traits<
         control_block::ControlBlock<Y, Deleter, std::allocator<Y>>>;
-
     cptr_ = block_alloc_traits::allocate(alloc, 1);
     block_alloc_traits::construct(
         alloc,
@@ -294,10 +287,10 @@ class WeakPtr {
 
  public:
   void swap(WeakPtr& other) {
-    std::swap(cptr_, other.cptr);
-    std::swap(ptr_, other.ptr);
+    std::swap(cptr_, other.cptr_);
+    std::swap(ptr_, other.ptr_);
   }
-  WeakPtr(const WeakPtr& ptr) : cptr_(ptr.control_block_), ptr_(ptr.ptr_) {
+  WeakPtr(const WeakPtr& ptr) : cptr_(ptr.cptr_), ptr_(ptr.ptr_) {
     if (cptr_ != nullptr) {
       ++cptr_->weak_counter;
     }
@@ -309,18 +302,18 @@ class WeakPtr {
     }
   }
   template <typename Y>
-  WeakPtr(const WeakPtr<Y>& ptr) : cptr_(ptr.control_block_), ptr_(ptr.ptr_) {
+  WeakPtr(const WeakPtr<Y>& ptr) : cptr_(ptr.cptr_), ptr_(ptr.ptr_) {
     if (cptr_ != nullptr) {
       ++cptr_->weak_counter;
     }
   }
 
-  WeakPtr(const WeakPtr&& ptr) : cptr_(ptr.control_block_), ptr_(ptr.ptr_) {
+  WeakPtr(WeakPtr&& ptr) : cptr_(ptr.cptr_), ptr_(ptr.ptr_) {
     ptr.cptr_ = nullptr;
     ptr.ptr_ = nullptr;
   }
   template <typename Y>
-  WeakPtr(const WeakPtr&& ptr) : cptr_(ptr.control_block_), ptr_(ptr.ptr_) {
+  WeakPtr(WeakPtr<Y>&& ptr) : cptr_(ptr.cptr_), ptr_(ptr.ptr_) {
     ptr.cptr_ = nullptr;
     ptr.ptr_ = nullptr;
   }
@@ -342,13 +335,13 @@ class WeakPtr {
     swap(tmp);
     return *this;
   }
-  WeakPtr& operator=(const WeakPtr&& ptr) {
+  WeakPtr& operator=(WeakPtr&& ptr) {
     WeakPtr tmp = std::move(ptr);
     swap(tmp);
     return *this;
   }
   template <typename Y>
-  WeakPtr& operator=(const WeakPtr<Y>&& ptr) {
+  WeakPtr& operator=(WeakPtr<Y>&& ptr) {
     WeakPtr tmp = std::move(ptr);
     swap(tmp);
     return *this;
@@ -359,7 +352,7 @@ class WeakPtr {
     return SharedPtr<Y>(ptr_);
   }
   long use_count() const {
-    if (cptr_ == 0) {
+    if (cptr_ == nullptr) {
       return 0;
     }
     return cptr_->shared_counter;
@@ -376,7 +369,6 @@ class WeakPtr {
     }
   }
 };
-
 template <typename Y, typename Alloc, typename... Args>
 SharedPtr<Y> AllocateShared(const Alloc& alloc, Args&&... args) {
   using control_block_alloc = typename std::allocator_traits<
