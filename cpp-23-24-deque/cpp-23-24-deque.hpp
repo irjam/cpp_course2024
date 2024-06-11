@@ -60,23 +60,19 @@ class Deque {
 
   using const_iterator = CommonIterator<true>;
   const_iterator cbegin() const;
-  const_iterator begin() const;
   const_iterator cend() const;
-  const_iterator end() const;
 
   using iterator = CommonIterator<false>;
-  iterator begin();
-  iterator end();
+  iterator begin() const;
+  iterator end() const;
 
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-  const_reverse_iterator rbegin() const;
   const_reverse_iterator crbegin() const;
-  const_reverse_iterator rend() const;
   const_reverse_iterator crend() const;
 
   using reverse_iterator = std::reverse_iterator<iterator>;
-  reverse_iterator rbegin();
-  reverse_iterator rend();
+  reverse_iterator rbegin() const;
+  reverse_iterator rend() const;
 
   void erase(iterator target);
   void insert(iterator target, const T& val);
@@ -440,33 +436,18 @@ typename Deque<T>::const_iterator Deque<T>::cbegin() const {
 }
 
 template <typename T>
-typename Deque<T>::const_iterator Deque<T>::begin() const {
-  return left_iter_;
-}
-
-template <typename T>
 typename Deque<T>::const_iterator Deque<T>::cend() const {
   return right_iter_;
 }
 
 template <typename T>
-typename Deque<T>::const_iterator Deque<T>::end() const {
-  return right_iter_;
-}
-
-template <typename T>
-typename Deque<T>::iterator Deque<T>::begin() {
+typename Deque<T>::iterator Deque<T>::begin() const{
   return left_iter_;
 }
 
 template <typename T>
-typename Deque<T>::iterator Deque<T>::end() {
+typename Deque<T>::iterator Deque<T>::end() const{
   return right_iter_;
-}
-
-template <typename T>
-typename Deque<T>::const_reverse_iterator Deque<T>::rbegin() const {
-  return reverse_iterator(end());
 }
 
 template <typename T>
@@ -475,22 +456,17 @@ typename Deque<T>::const_reverse_iterator Deque<T>::crbegin() const {
 }
 
 template <typename T>
-typename Deque<T>::const_reverse_iterator Deque<T>::rend() const {
-  return reverse_iterator(begin());
-}
-
-template <typename T>
 typename Deque<T>::const_reverse_iterator Deque<T>::crend() const {
   return reverse_iterator(cbegin());
 }
 
 template <typename T>
-typename Deque<T>::reverse_iterator Deque<T>::rbegin() {
+typename Deque<T>::reverse_iterator Deque<T>::rbegin() const{
   return reverse_iterator(end());
 }
 
 template <typename T>
-typename Deque<T>::reverse_iterator Deque<T>::rend() {
+typename Deque<T>::reverse_iterator Deque<T>::rend() const{
   return reverse_iterator(begin());
 }
 
