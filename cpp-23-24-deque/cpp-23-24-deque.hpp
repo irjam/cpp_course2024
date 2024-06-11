@@ -234,6 +234,9 @@ void Deque<T>::push_back(const T& val) {
     block_number_ += add_size;
   }
   if (right_iter_.pos < kBlockSize) {
+    if (!buffer_[right_iter_.block]) {
+      allocate_block(right_iter_.block);
+    }
     new (&buffer_[right_iter_.block][right_iter_.pos]) T(val);
     ++right_iter_.pos;
   } else {
@@ -249,13 +252,26 @@ void Deque<T>::push_back(const T& val) {
 
 template <typename T>
 void Deque<T>::pop_front() {
+  if (left_iter_ == right_iter_) {
+    throw std::out_of_range("Deque is empty");
+  }
   buffer_[left_iter_.block][left_iter_.pos].~T();
-  ++left_iter_;
+  if (++left_iter_.pos == kBlockSize) {
+    left_iter_.pos = 0;
+    ++left_iter_.block;
+  }
 }
 
 template <typename T>
 void Deque<T>::pop_back() {
-  --right_iter_;
+  if (left_iter_ == right_iter_) {
+    throw std::out_of_range("Deque is empty");
+  }
+  if (right_iter_.pos == 0) {
+    --right_iter_.block;
+    right_iter_.pos = kBlockSize;
+  }
+  --right_iter_.pos;
   buffer_[right_iter_.block][right_iter_.pos].~T();
 }
 
@@ -272,7 +288,8 @@ Deque<T>::CommonIterator<IsConst>::CommonIterator(size_t block, size_t pos,
 
 template <typename T>
 template <bool IsConst>
-Deque<T>::CommonIterator<IsConst>::operator CommonIterator<true>() const {
+typename Deque<T>::template CommonIterator<IsConst>::operator CommonIterator<
+    true>() const {
   return CommonIterator<true>(block, pos, container);
 }
 
@@ -407,14 +424,14 @@ std::ptrdiff_t Deque<T>::CommonIterator<IsConst>::operator-(
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type&
-Deque<T>::CommonIterator<IsConst>::operator*() {
+    Deque<T>::CommonIterator<IsConst>::operator*() {
   return (container->buffer_)[block][pos];
 }
 
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type*
-Deque<T>::CommonIterator<IsConst>::operator->() const {
+    Deque<T>::CommonIterator<IsConst>::operator->() const {
   return &((container->buffer_)[block][pos]);
 }
 
