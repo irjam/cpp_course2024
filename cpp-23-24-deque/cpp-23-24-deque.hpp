@@ -441,12 +441,12 @@ typename Deque<T>::const_iterator Deque<T>::cend() const {
 }
 
 template <typename T>
-typename Deque<T>::iterator Deque<T>::begin() const{
+typename Deque<T>::iterator Deque<T>::begin() const {
   return left_iter_;
 }
 
 template <typename T>
-typename Deque<T>::iterator Deque<T>::end() const{
+typename Deque<T>::iterator Deque<T>::end() const {
   return right_iter_;
 }
 
@@ -461,12 +461,12 @@ typename Deque<T>::const_reverse_iterator Deque<T>::crend() const {
 }
 
 template <typename T>
-typename Deque<T>::reverse_iterator Deque<T>::rbegin() const{
+typename Deque<T>::reverse_iterator Deque<T>::rbegin() const {
   return reverse_iterator(end());
 }
 
 template <typename T>
-typename Deque<T>::reverse_iterator Deque<T>::rend() const{
+typename Deque<T>::reverse_iterator Deque<T>::rend() const {
   return reverse_iterator(begin());
 }
 
