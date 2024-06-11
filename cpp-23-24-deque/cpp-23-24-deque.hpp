@@ -1,4 +1,8 @@
+#include <algorithm>
 #include <iostream>
+#include <iterator>
+#include <stdexcept>
+#include <type_traits>
 #include <vector>
 
 template <typename T>
@@ -87,15 +91,7 @@ class Deque {
 };
 
 template <typename T>
-Deque<T>::Deque()
-    : left_iter_((block_number_ - 1) / 2, 0, this),
-      right_iter_((block_number_ - 1) / 2, 0, this),
-      buffer_(block_number_) {
-  size_t idx = 0;
-  for (; idx < block_number_; ++idx) {
-    buffer_[idx] = reinterpret_cast<T*>(new char*[kBlockSize * sizeof(T)]);
-  }
-}
+Deque<T>::Deque() : left_iter_(0, 0, this), right_iter_(0, 0, this) {}
 
 template <typename T>
 Deque<T>::Deque(const Deque& other)
@@ -105,7 +101,7 @@ Deque<T>::Deque(const Deque& other)
       buffer_(block_number_) {
   try {
     for (size_t idx = 0; idx < block_number_; ++idx) {
-      buffer_[idx] = reinterpret_cast<T*>(new char*[kBlockSize * sizeof(T)]);
+      buffer_[idx] = reinterpret_cast<T*>(new char[kBlockSize * sizeof(T)]);
     }
     for (size_t idx = 0; idx < other.size(); ++idx) {
       iterator current = right_iter_;
@@ -114,7 +110,7 @@ Deque<T>::Deque(const Deque& other)
     }
   } catch (...) {
     for (auto& block : buffer_) {
-      delete[] (block);
+      delete[](block);
     }
     throw;
   }
@@ -129,7 +125,7 @@ Deque<T>::Deque(size_t count, const T& val)
   size_t idx = 0;
   try {
     for (; idx < block_number_; ++idx) {
-      buffer_[idx] = reinterpret_cast<T*>(new char*[kBlockSize * sizeof(T)]);
+      buffer_[idx] = reinterpret_cast<T*>(new char[kBlockSize * sizeof(T)]);
     }
     idx = 0;
     for (; idx < count; ++idx) {
@@ -139,7 +135,7 @@ Deque<T>::Deque(size_t count, const T& val)
     }
   } catch (...) {
     for (auto& block : buffer_) {
-      delete[] (block);
+      delete[](block);
     }
     throw;
   }
@@ -148,7 +144,7 @@ Deque<T>::Deque(size_t count, const T& val)
 template <typename T>
 Deque<T>::~Deque() {
   for (auto& block : buffer_) {
-    delete[] (block);
+    delete[](block);
   }
 }
 
@@ -205,34 +201,42 @@ const T& Deque<T>::at(size_t idx) const {
 
 template <typename T>
 void Deque<T>::push_front(const T& val) {
-  if (left_iter_.pos != 0 || left_iter_.block != 0) {
-    --left_iter_;
-    new (&buffer_[left_iter_.block][left_iter_.pos]) T(val);
-  } else {
-    size_t add_size = right_iter_.block + 1;
-    buffer_.reserve((buffer_.size() + add_size));
+  if (left_iter_.block == 0 && left_iter_.pos == 0) {
+    size_t add_size = buffer_.empty() ? kBlockNumber : buffer_.size();
+    buffer_.insert(buffer_.begin(), add_size, nullptr);
     block_number_ += add_size;
     left_iter_.block += add_size;
     right_iter_.block += add_size;
-    --left_iter_;
-    new (&buffer_[left_iter_.block][left_iter_.pos]) T(val);
   }
+  if (left_iter_.pos > 0) {
+    --left_iter_.pos;
+  } else {
+    --left_iter_.block;
+    left_iter_.pos = kBlockSize - 1;
+    if (buffer_[left_iter_.block] == nullptr) {
+      buffer_[left_iter_.block] =
+          reinterpret_cast<T*>(new char[kBlockSize * sizeof(T)]);
+    }
+  }
+  new (&buffer_[left_iter_.block][left_iter_.pos]) T(val);
 }
 
 template <typename T>
 void Deque<T>::push_back(const T& val) {
-  if (right_iter_.pos != 0 || right_iter_.block != block_number_) {
+  if (right_iter_.block == buffer_.size() ||
+      buffer_[right_iter_.block] == nullptr) {
+    size_t add_size = buffer_.empty() ? kBlockNumber : buffer_.size();
+    buffer_.insert(buffer_.end(), add_size, nullptr);
+    block_number_ += add_size;
+  }
+  if (right_iter_.pos < kBlockSize) {
     new (&buffer_[right_iter_.block][right_iter_.pos]) T(val);
-    ++right_iter_;
+    ++right_iter_.pos;
   } else {
-    size_t add_num_block = right_iter_.block - left_iter_.block + 1;
-    block_number_ += add_num_block;
-    for (size_t i = 0; i < add_num_block; ++i) {
-      buffer_.insert(buffer_.end(),
-                     reinterpret_cast<T*>(new char*[kBlockSize * sizeof(T)]));
-    }
+    ++right_iter_.block;
+    right_iter_.pos = 0;
     new (&buffer_[right_iter_.block][right_iter_.pos]) T(val);
-    ++right_iter_;
+    ++right_iter_.pos;
   }
 }
 
@@ -244,8 +248,8 @@ void Deque<T>::pop_front() {
 
 template <typename T>
 void Deque<T>::pop_back() {
-  buffer_[right_iter_.block][right_iter_.pos].~T();
   --right_iter_;
+  buffer_[right_iter_.block][right_iter_.pos].~T();
 }
 
 template <typename T>
@@ -396,14 +400,14 @@ std::ptrdiff_t Deque<T>::CommonIterator<IsConst>::operator-(
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type&
-Deque<T>::CommonIterator<IsConst>::operator*() {
+    Deque<T>::CommonIterator<IsConst>::operator*() {
   return (container->buffer_)[block][pos];
 }
 
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type*
-Deque<T>::CommonIterator<IsConst>::operator->() const {
+    Deque<T>::CommonIterator<IsConst>::operator->() const {
   return &((container->buffer_)[block][pos]);
 }
 
