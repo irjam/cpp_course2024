@@ -423,14 +423,14 @@ std::ptrdiff_t Deque<T>::CommonIterator<IsConst>::operator-(
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type&
-    Deque<T>::CommonIterator<IsConst>::operator*() {
+Deque<T>::CommonIterator<IsConst>::operator*() {
   return (container->buffer_)[block][pos];
 }
 
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type*
-    Deque<T>::CommonIterator<IsConst>::operator->() const {
+Deque<T>::CommonIterator<IsConst>::operator->() const {
   return &((container->buffer_)[block][pos]);
 }
 
