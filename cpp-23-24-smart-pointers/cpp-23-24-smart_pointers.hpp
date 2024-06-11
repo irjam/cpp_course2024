@@ -114,7 +114,8 @@ class SharedPtr {
     std::swap(ptr_, other.ptr_);
     std::swap(ptr_, other.ptr);
   }
-  template <typename Y, typename Alloc = std::allocator<T>>
+
+template <typename Y, typename Alloc = std::allocator<T>>
   SharedPtr(Y* ptr) {
     using block_type = control_block::ControlBlock<T, std::allocator<T>>;
     using control_block_alloc = typename std::allocator_traits<
@@ -224,7 +225,8 @@ class SharedPtr {
     using control_alloc = std::allocator_traits<control_block::ControlBlock<T>>;
     using block_alloc_traits = typename alloc_traits::template rebind_traits<
         control_block::ControlBlock<Y, Deleter, std::allocator<Y>>>;
-    cptr_ = block_alloc_traits::allocate(alloc, 1);
+
+cptr_ = block_alloc_traits::allocate(alloc, 1);
     block_alloc_traits::construct(
         alloc,
         reinterpret_cast<control_block::ControlBlock<Y, Deleter>*>(cptr_), ptr,
@@ -374,6 +376,7 @@ class WeakPtr {
     }
   }
 };
+
 template <typename Y, typename Alloc, typename... Args>
 SharedPtr<Y> AllocateShared(const Alloc& alloc, Args&&... args) {
   using control_block_alloc = typename std::allocator_traits<
@@ -389,3 +392,4 @@ SharedPtr<Y> AllocateShared(const Alloc& alloc, Args&&... args) {
                                 std::forward<Args...>(args)...);
   return SharedPtr<Y>(block);
 }
+`
