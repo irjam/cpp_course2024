@@ -110,7 +110,7 @@ Deque<T>::Deque(const Deque& other)
     }
   } catch (...) {
     for (auto& block : buffer_) {
-      delete[](block);
+      delete[] (block);
     }
     throw;
   }
@@ -135,7 +135,7 @@ Deque<T>::Deque(size_t count, const T& val)
     }
   } catch (...) {
     for (auto& block : buffer_) {
-      delete[](block);
+      delete[] (block);
     }
     throw;
   }
@@ -144,7 +144,7 @@ Deque<T>::Deque(size_t count, const T& val)
 template <typename T>
 Deque<T>::~Deque() {
   for (auto& block : buffer_) {
-    delete[](block);
+    delete[] (block);
   }
 }
 
@@ -400,14 +400,14 @@ std::ptrdiff_t Deque<T>::CommonIterator<IsConst>::operator-(
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type&
-    Deque<T>::CommonIterator<IsConst>::operator*() {
+Deque<T>::CommonIterator<IsConst>::operator*() {
   return (container->buffer_)[block][pos];
 }
 
 template <typename T>
 template <bool IsConst>
 typename Deque<T>::template CommonIterator<IsConst>::value_type*
-    Deque<T>::CommonIterator<IsConst>::operator->() const {
+Deque<T>::CommonIterator<IsConst>::operator->() const {
   return &((container->buffer_)[block][pos]);
 }
 
